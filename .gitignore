@@ -1,0 +1,10 @@
+node_modules/
+package-lock.json
+.claude/
+
+# webtoon: 가중치/데이터셋/생성물은 커밋하지 않는다
+*.safetensors
+*.ckpt
+webtoon/out/
+webtoon/dataset/
+__pycache__/

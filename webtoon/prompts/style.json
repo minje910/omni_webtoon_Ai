@@ -1,0 +1,19 @@
+{
+  "model": {
+    "repo": "cagliostrolab/animagine-xl-4.0",
+    "filename": "animagine-xl-4.0-opt.safetensors"
+  },
+  "sampling": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5.0,
+    "sampler": "euler_a"
+  },
+  "quality_tags": "masterpiece, high score, great score, absurdres",
+  "negative": "lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry",
+  "style_tags": "chibi, flat color, thick outlines, pastel colors",
+  "characters": {
+    "tiger": "1girl, animal ears, tiger ears, tiger tail, orange hair, yellow eyes"
+  }
+}

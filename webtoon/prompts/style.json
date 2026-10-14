@@ -10,10 +10,27 @@
     "cfg": 5.0,
     "sampler": "euler_a"
   },
-  "quality_tags": "masterpiece, high score, great score, absurdres",
-  "negative": "lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry",
+  "quality_tags": "masterpiece, absurdres",
+  "negative": "lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, speech bubble, dialogue text, multiple panels, panel borders, comic strip, manga page, grid, split screen, collage, multiple views, 2koma, 4koma, borders, multiple people, multiple boys, multiple girls, crowd, chibi, sd, photorealistic, 3d, realism, realistic, neon lighting, purple lighting, colored lighting, changing hair color, different outfit, harsh shadows, hard shadows, dramatic lighting, rim light, backlight, high contrast, chiaroscuro, cinematic lighting, spotlight, gradient shading, glossy, shiny skin, detailed muscles, different art style, cluttered background, busy background, detailed background, machinery, debris, many small objects, crowd, extra limbs, extra arms, extra legs, extra fingers, fused fingers, deformed, deformed body, mutation, malformed, disfigured, extra clothing, floating clothes, disconnected limbs, bad proportions, bad anatomy, monster, creature, non-human, blob, long hair, messy hair, big hair, huge hair, floating hair, deformed hair, hair blob, afro, extra head, multiple heads, multiple faces, floating head, disembodied head, blank eyes, empty eyes, no pupils, white eyes, pupilless, expressionless eyes, narrow eyes, squinting eyes, half-closed eyes, sly expression, sinister smile, lanyard, neck strap, suspenders, huge eyes, oversized eyes, button eyes, doll face, child, teenager, young boy, closed eyes, eyes closed, prominent cheekbones, sharp cheekbones, sunken cheeks, gaunt face, hollow cheeks, face contour lines, heavy facial shading, tan, tanned skin, dark skin, sunburn, two chest pockets, double chest pockets, work uniform shirt, sketch, rough sketch, pencil lines, loose linework, unfinished lineart, messy hair strands, white outline glow, pointed chin, sharp jaw, young girl, teenage face, heavy black outline, sticker outline, outlined silhouette, thick border around figure, (glossy hair)1.3, (hair highlights)1.3, shiny hair, hair shine, specular highlights, (soft gradient shading)1.2, airbrush shading, glow, bloom, lustrous, sheen, glossy fabric, satin",
   "style_tags": "chibi, flat color, thick outlines, pastel colors",
+
+  "_note": "tiger = 초기 마스코트 실험. 아래 omnibus_* / cast_* 는 '튼튼약국 사람들' 옴니버스용(health_webtoon_app/plan/worldview_bible.md 와 동기화). generate.py 는 --character 로 characters 키를 고른다. omnibus_style_tags/negative 는 '컷 1장=단일 장면 1개'를 강제한다(만화 페이지 레이아웃 금지).",
+
+  "omnibus_style_tags": "clean korean webtoon style, flat color, thick outlines, soft cel shading, pastel colors, (plain pastel background)1.3, solo",
+  "mode_tags": {
+    "gag": "",
+    "fact": ""
+  },
+  "narrator": "oh_pharmacist",
+
   "characters": {
-    "tiger": "1girl, animal ears, tiger ears, tiger tail, orange hair, yellow eyes"
+    "tiger": "1girl, animal ears, tiger ears, tiger tail, orange hair, yellow eyes",
+
+    "oh_pharmacist": "1woman, solo, korean middle-aged woman, (45 years old)1.3, (mature adult woman)1.3, (mature adult face)1.25, (brown hair in a low bun)1.35, (dark brown hair)1.2, (round glasses worn on the nose)1.3, wearing glasses, (thin arched eyebrows)1.2, (small dark brown pupils)1.2, visible pupils, (soft smooth cheeks)1.2, (matte flat shading)1.3, simple face shading, (fair light skin)1.2, white pharmacist coat, pink blouse, 8 heads tall, natural anatomy",
+    "kang_manager": "1man, solo, korean middle-aged man, 50 years old, (mature adult face)1.2, (short neat jet black hair)1.4, (black hair)1.4, short haircut, (thick straight black eyebrows)1.3, (small dark brown round pupils)1.2, visible pupils, (mature man in his fifties)1.35, (adult masculine face)1.3, (oval face)1.1, (soft cheeks)1.1, (defined adult jawline)1.15, (faint smile lines)1.1, (matte flat shading)1.3, simple face shading, (fair light skin)1.2, clean shaven, average build, white dress shirt with (single left chest pocket)1.2, (red striped necktie)1.2, 8 heads tall, tall proportions, handsome ajusshi, natural anatomy",
+    "myung_aunt": "1woman, korean woman, short permed brown hair, pink visor cap, magenta jacket, confident grin",
+    "cha_youth": "1boy, korean young man, messy black hair, dark eye circles, grey hoodie, tired face",
+    "han_caregiver": "1woman, korean woman, brown low ponytail, beige cardigan, tired gentle face",
+    "malnyeon_grandma": "1woman, korean elderly woman, grey permed hair, floral cardigan, wrinkled smile"
   }
 }

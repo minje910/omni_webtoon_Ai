@@ -8,3 +8,4 @@ package-lock.json
 webtoon/out/
 webtoon/dataset/
 __pycache__/
+webtoon/models/

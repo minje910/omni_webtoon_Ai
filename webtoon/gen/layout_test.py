@@ -82,6 +82,68 @@ def draw_pose(layout: dict) -> Image.Image:
     return Image.fromarray(canvas)
 
 
+BLOCK_COLORS = {"bg": (232, 216, 196), "skin": (246, 222, 202), "hair": (25, 25, 30),
+                "shirt": (238, 238, 240), "tie": (196, 40, 50), "cup": (150, 110, 80)}
+
+
+def draw_blocking(layout: dict) -> Image.Image:
+    """레이아웃 포즈 → 평면색 '덩어리 밑그림'(배경·머리·머리카락·셔츠·넥타이·팔·소품).
+
+    포즈 뼈대는 모델이 '제안'으로만 받아 클로즈업으로 바꿔 버린다(실측). 덩어리 밑그림을
+    img2img 초기 이미지로 쓰면 구도가 초기 잠재값에 박혀 머리 위치·크기를 따를 수밖에 없다.
+    색은 캐릭터 태그(흰 셔츠·빨간 넥타이·검은 머리)와 배경(beige)에 맞춘다.
+    """
+    W, H = layout["canvas"]
+    img = Image.new("RGB", (W, H), BLOCK_COLORS["bg"])
+    d = ImageDraw.Draw(img)
+    for ch in layout["characters"]:
+        P = {k: (v[0] * W, v[1] * H) for k, v in ch["pose"].items()}
+        hw = abs(P["l_ear"][0] - P["r_ear"][0]) if "l_ear" in P and "r_ear" in P else 0.16 * W
+        nx, ny = P["nose"]
+        eye_y = min(P[k][1] for k in ("r_eye", "l_eye", "nose") if k in P)
+        top, chin = eye_y - hw * 0.65, ny + hw * 0.45
+        sw = abs(P["l_shoulder"][0] - P["r_shoulder"][0])
+        arm = sw * 0.22                                   # 팔 굵기
+        # 몸통(셔츠): 어깨 → 엉덩이(캔버스 밖이면 바닥까지)
+        sy = (P["r_shoulder"][1] + P["l_shoulder"][1]) / 2
+        hy = max(P.get("r_hip", (0, H))[1], P.get("l_hip", (0, H))[1])
+        d.polygon([(P["r_shoulder"][0] - arm * 0.3, sy), (P["l_shoulder"][0] + arm * 0.3, sy),
+                   (P["l_shoulder"][0] + arm * 0.1, hy + 5), (P["r_shoulder"][0] - arm * 0.1, hy + 5)],
+                  fill=BLOCK_COLORS["shirt"])
+        d.ellipse([P["r_shoulder"][0] - arm * 0.6, sy - arm * 0.5,
+                   P["l_shoulder"][0] + arm * 0.6, sy + arm * 0.9], fill=BLOCK_COLORS["shirt"])
+        # 목 → 머리
+        nw = hw * 0.42
+        d.rectangle([nx - nw / 2, chin - hw * 0.15, nx + nw / 2, sy + 4], fill=BLOCK_COLORS["skin"])
+        d.ellipse([nx - hw / 2, top, nx + hw / 2, chin], fill=BLOCK_COLORS["skin"])
+        d.chord([nx - hw * 0.54, top - hw * 0.08, nx + hw * 0.54, top + hw * 0.95],
+                180, 360, fill=BLOCK_COLORS["hair"])
+        # 깃 + 넥타이
+        d.polygon([(nx - nw * 0.9, sy - 4), (nx, sy + hw * 0.35), (nx + nw * 0.9, sy - 4)],
+                  fill=BLOCK_COLORS["shirt"])
+        d.polygon([(nx - hw * 0.1, sy + hw * 0.15), (nx + hw * 0.1, sy + hw * 0.15),
+                   (nx + hw * 0.16, min(hy, H) - hw * 0.4), (nx, min(hy, H) - hw * 0.2),
+                   (nx - hw * 0.16, min(hy, H) - hw * 0.4)], fill=BLOCK_COLORS["tie"])
+        # 팔(어깨→팔꿈치→손목), 손
+        for s in ("r", "l"):
+            pts = [P[f"{s}_{k}"] for k in ("shoulder", "elbow", "wrist") if f"{s}_{k}" in P]
+            d.line(pts, fill=BLOCK_COLORS["shirt"], width=int(arm), joint="curve")
+            for x, y in pts[1:]:
+                d.ellipse([x - arm / 2, y - arm / 2, x + arm / 2, y + arm / 2], fill=BLOCK_COLORS["shirt"])
+            if f"{s}_wrist" in P:
+                x, y = P[f"{s}_wrist"]
+                r = arm * 0.5
+                d.ellipse([x - r, y - r, x + r, y + r], fill=BLOCK_COLORS["skin"])
+        # 소품: 레이아웃이 지정하면 그 손에 덩어리로(예: {"prop": "cup", "hand": "r"})
+        prop = ch.get("prop")
+        if prop and f"{prop['hand']}_wrist" in P:
+            x, y = P[f"{prop['hand']}_wrist"]
+            pw = hw * 0.55
+            d.rectangle([x - pw / 2, y - pw * 1.1, x + pw / 2, y + pw * 0.1],
+                        fill=BLOCK_COLORS.get(prop["kind"], (150, 110, 80)))
+    return img
+
+
 def head_from_pose(pose: dict, W: int, H: int, src: str) -> dict:
     """포즈 점(비율) → 머리 기하(px): face=말풍선이 덮으면 안 되는 머리 박스, mouth=꼬리 목표.
 
@@ -279,10 +341,73 @@ def generate(cfg: dict, layout: dict, pose_img: Image.Image, scales: list,
     return outs
 
 
+def generate_blocking(cfg: dict, layout: dict, block_img: Image.Image, strengths: list,
+                      framing: str | None = None, tag: str = "") -> list:
+    """덩어리 밑그림 img2img. strength 가 낮을수록 밑그림 구도에 충실, 높을수록 그림이 자유롭다.
+
+    실제 디노이즈 스텝이 steps×strength 로 줄어 품질이 떨어지지 않게, 명목 스텝을
+    steps/strength 로 늘려 실제 스텝 수를 기본값(28)에 맞춘다.
+    """
+    import torch
+    from diffusers import EulerAncestralDiscreteScheduler, StableDiffusionXLImg2ImgPipeline
+    import generate as gen
+    import build_episode
+
+    ep = build_episode.load_episode(layout["episode"])
+    if framing is not None:
+        ep["framing"] = framing
+    panel = ep["panels"][layout["panel"] - 1]
+    prompt = build_episode.panel_prompt(cfg, ep, panel)
+    negative = cfg["negative"] + (", " + panel["negative_extra"] if panel.get("negative_extra") else "")
+    print("PROMPT:", prompt)
+
+    base = gen.load_pipeline(cfg, "sequential", defer_offload=True)
+    pipe = StableDiffusionXLImg2ImgPipeline(**base.components)
+    pipe.scheduler = EulerAncestralDiscreteScheduler.from_config(pipe.scheduler.config)
+    compel = gen.build_compel(pipe)
+    cond, pooled, ncond, npooled = gen.encode(compel, prompt, negative)
+    del compel
+    pipe.text_encoder.to("cpu"); pipe.text_encoder_2.to("cpu")
+    torch.cuda.empty_cache()
+    gen._enable_offload(pipe, "sequential")
+
+    s = cfg["sampling"]
+    outs = []
+    for st in strengths:
+        g = torch.Generator(device="cuda").manual_seed(int(layout["seed"]))
+        torch.cuda.reset_peak_memory_stats()
+        t1 = time.perf_counter()
+        img = pipe(prompt_embeds=cond, pooled_prompt_embeds=pooled,
+                   negative_prompt_embeds=ncond, negative_pooled_prompt_embeds=npooled,
+                   image=block_img, strength=st,
+                   num_inference_steps=round(s["steps"] / st),
+                   guidance_scale=s["cfg"], generator=g).images[0]
+        dt = time.perf_counter() - t1
+        peak = torch.cuda.max_memory_allocated() / 1024 ** 3
+        if panel.get("mode") == "fact":
+            from PIL import ImageEnhance
+            img = ImageEnhance.Brightness(ImageEnhance.Color(img).enhance(0.35)).enhance(0.92)
+        out = OUT_DIR / blocking_name(st, tag)
+        from PIL import PngImagePlugin
+        meta = PngImagePlugin.PngInfo()
+        for k, v in {"prompt": prompt, "negative_prompt": negative, "seed": layout["seed"],
+                     "method": "blocking_img2img", "strength": st,
+                     "layout": json.dumps(layout, ensure_ascii=False)}.items():
+            meta.add_text(k, str(v))
+        img.save(out, pnginfo=meta)
+        print(f"GEN_SECONDS: {dt:.1f}  PEAK_VRAM_GB: {peak:.2f}  SAVED: {out}")
+        outs.append(out)
+    return outs
+
+
 # ── 4) 말풍선 ────────────────────────────────────────────────────────────
 
 def panel_name(scale: float, tag: str = "") -> str:
     return f"panel{'_' + tag if tag else ''}_adapter{scale:.2f}.png"
+
+
+def blocking_name(strength: float, tag: str = "") -> str:
+    return f"panel{'_' + tag if tag else ''}_block{strength:.2f}.png"
 
 
 def place_bubble(layout: dict, draw: ImageDraw.ImageDraw, bubble: dict,
@@ -393,6 +518,26 @@ def contact_sheet(paths: list, labels: list, out_path: Path) -> None:
     sheet.save(out_path)
 
 
+def bubble_one(layout: dict, o: Path, no_detect: bool = False) -> Path:
+    """생성 컷 1장 → 머리 검출 → 말풍선(+디버그) 조판. 반환: 풍선 컷 경로."""
+    f = o.with_name(o.stem + "_bubble.png")
+    detected = {}
+    if not no_detect:
+        for ch in layout["characters"]:
+            hd = detect_head(o, ch["pose"])
+            print(f"DETECT {o.name} {ch['id']}: "
+                  + (f"{hd['src']} face={[round(v) for v in hd['face']]}" if hd
+                     else "FAIL -> 레이아웃 포즈 폴백"))
+            if hd:
+                detected[ch["id"]] = hd
+    placed = render_bubbles(layout, o, f, detected=detected)
+    render_bubbles(layout, o, o.with_name(o.stem + "_debug.png"), debug=True, detected=detected)
+    for p in placed:
+        print(f"BUBBLE {f.name}: box={[round(v) for v in p['box']]} font={p['font_size']} "
+              f"overlap_face={p['overlap']}")
+    return f
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--layout", default="kang_test")
@@ -404,6 +549,8 @@ def main() -> None:
                          " (0.5 = 2026-10-14 비교 최선, 화풍 깨끗·미소 유지)")
     ap.add_argument("--tag", default="", help="출력 파일 접두 태그(실험 구분)")
     ap.add_argument("--no-detect", action="store_true", help="검출 없이 레이아웃 포즈로 배치")
+    ap.add_argument("--blocking", default=None,
+                    help="덩어리 밑그림 img2img strength 목록(예: 0.75,0.85,0.92). 지정 시 어댑터 대신 이 방식")
     args = ap.parse_args()
 
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
@@ -415,6 +562,24 @@ def main() -> None:
     pose_path = OUT_DIR / "pose_sketch.png"
     pose_img.save(pose_path)
 
+    if args.blocking:
+        strengths = [float(x) for x in args.blocking.split(",")]
+        block_img = draw_blocking(layout)
+        sketch_path = OUT_DIR / "blocking_sketch.png"
+        block_img.save(sketch_path)
+        if args.only_bubble:
+            outs = [OUT_DIR / blocking_name(st, args.tag) for st in strengths]
+        else:
+            t0 = time.perf_counter()
+            outs = generate_blocking(cfg, layout, block_img, strengths, args.framing, args.tag)
+            print(f"TOTAL_SECONDS: {time.perf_counter() - t0:.1f}")
+        finals = [bubble_one(layout, o, args.no_detect) for o in outs]
+        cmp = OUT_DIR / f"compare_block{'_' + args.tag if args.tag else ''}.png"
+        contact_sheet([sketch_path] + finals,
+                      ["덩어리 밑그림"] + [f"img2img strength {st}" for st in strengths], cmp)
+        print(f"COMPARE: {cmp}")
+        return
+
     if args.only_bubble:
         outs = [OUT_DIR / panel_name(s, args.tag) for s in scales]
     else:
@@ -422,24 +587,7 @@ def main() -> None:
         outs = generate(cfg, layout, pose_img, scales, args.framing, args.factor, args.tag)
         print(f"TOTAL_SECONDS: {time.perf_counter() - t0:.1f}")
 
-    finals = []
-    for o in outs:
-        f = o.with_name(o.stem + "_bubble.png")
-        detected = {}
-        if not args.no_detect:
-            for ch in layout["characters"]:
-                hd = detect_head(o, ch["pose"])
-                print(f"DETECT {o.name} {ch['id']}: "
-                      + (f"{hd['src']} face={[round(v) for v in hd['face']]}" if hd
-                         else "FAIL -> 레이아웃 포즈 폴백"))
-                if hd:
-                    detected[ch["id"]] = hd
-        placed = render_bubbles(layout, o, f, detected=detected)
-        render_bubbles(layout, o, o.with_name(o.stem + "_debug.png"), debug=True, detected=detected)
-        for p in placed:
-            print(f"BUBBLE {f.name}: box={[round(v) for v in p['box']]} font={p['font_size']} "
-                  f"overlap_face={p['overlap']}")
-        finals.append(f)
+    finals = [bubble_one(layout, o, args.no_detect) for o in outs]
 
     sfx = f" f{args.factor}" if args.factor != 1.0 else ""
     if scales[0] == 0:

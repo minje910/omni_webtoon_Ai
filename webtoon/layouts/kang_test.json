@@ -8,6 +8,7 @@
     {
       "id": "kang_manager",
       "role": "lead",
+      "prop": {"kind": "cup", "hand": "r"},
       "pose": {
         "nose": [0.50, 0.44], "neck": [0.50, 0.56],
         "r_shoulder": [0.31, 0.585], "r_elbow": [0.22, 0.79], "r_wrist": [0.30, 0.64],

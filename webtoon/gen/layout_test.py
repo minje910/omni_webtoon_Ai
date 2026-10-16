@@ -83,20 +83,34 @@ def draw_pose(layout: dict) -> Image.Image:
 
 
 BLOCK_COLORS = {"bg": (232, 216, 196), "skin": (246, 222, 202), "hair": (25, 25, 30),
-                "shirt": (238, 238, 240), "tie": (196, 40, 50), "cup": (150, 110, 80)}
+                "shirt": (238, 238, 240), "tie": (196, 40, 50), "cup": (150, 110, 80),
+                "cookie": (110, 70, 45), "paper": (250, 250, 248), "bag": (205, 180, 140),
+                "counter": (214, 186, 150)}
+
+# 캐릭터별 덩어리 색 — style.json 외모 태그와 맞춘다(색이 어긋나면 img2img 가 그 색을 따라간다).
+# tie=None 이면 넥타이 대신 깃 안쪽 inner 색(블라우스 등)을 V 로 보인다.
+BLOCK_STYLES = {
+    "kang_manager": {"hair": (25, 25, 30), "shirt": (238, 238, 240), "tie": (196, 40, 50)},
+    "oh_pharmacist": {"hair": (85, 55, 38), "shirt": (246, 246, 248), "tie": None,
+                      "inner": (240, 175, 190)},
+}
 
 
 def draw_blocking(layout: dict) -> Image.Image:
-    """레이아웃 포즈 → 평면색 '덩어리 밑그림'(배경·머리·머리카락·셔츠·넥타이·팔·소품).
+    """레이아웃 포즈 → 평면색 '덩어리 밑그림'(배경·머리·머리카락·셔츠·넥타이·팔·소품·세트).
 
     포즈 뼈대는 모델이 '제안'으로만 받아 클로즈업으로 바꿔 버린다(실측). 덩어리 밑그림을
     img2img 초기 이미지로 쓰면 구도가 초기 잠재값에 박혀 머리 위치·크기를 따를 수밖에 없다.
-    색은 캐릭터 태그(흰 셔츠·빨간 넥타이·검은 머리)와 배경(beige)에 맞춘다.
+    색은 캐릭터 태그(BLOCK_STYLES)와 배경(beige)에 맞춘다.
+
+    소품 prop: {"kind": cup|cookie|paper|bag, "hand": "r"|"l"|"both"} — both 면 두 손목 사이.
+    세트 set: [{"kind": "counter", "box": [x1,y1,x2,y2]}] — 인물 '앞'에 그려 하반신을 가린다.
     """
     W, H = layout["canvas"]
     img = Image.new("RGB", (W, H), BLOCK_COLORS["bg"])
     d = ImageDraw.Draw(img)
     for ch in layout["characters"]:
+        st = {**BLOCK_COLORS, **BLOCK_STYLES.get(ch["id"], {})}
         P = {k: (v[0] * W, v[1] * H) for k, v in ch["pose"].items()}
         hw = abs(P["l_ear"][0] - P["r_ear"][0]) if "l_ear" in P and "r_ear" in P else 0.16 * W
         nx, ny = P["nose"]
@@ -109,38 +123,75 @@ def draw_blocking(layout: dict) -> Image.Image:
         hy = max(P.get("r_hip", (0, H))[1], P.get("l_hip", (0, H))[1])
         d.polygon([(P["r_shoulder"][0] - arm * 0.3, sy), (P["l_shoulder"][0] + arm * 0.3, sy),
                    (P["l_shoulder"][0] + arm * 0.1, hy + 5), (P["r_shoulder"][0] - arm * 0.1, hy + 5)],
-                  fill=BLOCK_COLORS["shirt"])
+                  fill=st["shirt"])
         d.ellipse([P["r_shoulder"][0] - arm * 0.6, sy - arm * 0.5,
-                   P["l_shoulder"][0] + arm * 0.6, sy + arm * 0.9], fill=BLOCK_COLORS["shirt"])
+                   P["l_shoulder"][0] + arm * 0.6, sy + arm * 0.9], fill=st["shirt"])
         # 목 → 머리
         nw = hw * 0.42
-        d.rectangle([nx - nw / 2, chin - hw * 0.15, nx + nw / 2, sy + 4], fill=BLOCK_COLORS["skin"])
-        d.ellipse([nx - hw / 2, top, nx + hw / 2, chin], fill=BLOCK_COLORS["skin"])
+        d.rectangle([nx - nw / 2, chin - hw * 0.15, nx + nw / 2, sy + 4], fill=st["skin"])
+        d.ellipse([nx - hw / 2, top, nx + hw / 2, chin], fill=st["skin"])
         d.chord([nx - hw * 0.54, top - hw * 0.08, nx + hw * 0.54, top + hw * 0.95],
-                180, 360, fill=BLOCK_COLORS["hair"])
-        # 깃 + 넥타이
-        d.polygon([(nx - nw * 0.9, sy - 4), (nx, sy + hw * 0.35), (nx + nw * 0.9, sy - 4)],
-                  fill=BLOCK_COLORS["shirt"])
-        d.polygon([(nx - hw * 0.1, sy + hw * 0.15), (nx + hw * 0.1, sy + hw * 0.15),
-                   (nx + hw * 0.16, min(hy, H) - hw * 0.4), (nx, min(hy, H) - hw * 0.2),
-                   (nx - hw * 0.16, min(hy, H) - hw * 0.4)], fill=BLOCK_COLORS["tie"])
+                180, 360, fill=st["hair"])
+        # 깃 + 넥타이(또는 깃 안쪽 블라우스 V)
+        if st.get("tie") is None and st.get("inner"):
+            d.polygon([(nx - nw * 1.1, sy - 4), (nx, sy + hw * 0.75), (nx + nw * 1.1, sy - 4)],
+                      fill=st["inner"])
+        else:
+            d.polygon([(nx - nw * 0.9, sy - 4), (nx, sy + hw * 0.35), (nx + nw * 0.9, sy - 4)],
+                      fill=st["shirt"])
+            d.polygon([(nx - hw * 0.1, sy + hw * 0.15), (nx + hw * 0.1, sy + hw * 0.15),
+                       (nx + hw * 0.16, min(hy, H) - hw * 0.4), (nx, min(hy, H) - hw * 0.2),
+                       (nx - hw * 0.16, min(hy, H) - hw * 0.4)], fill=st["tie"])
         # 팔(어깨→팔꿈치→손목), 손
         for s in ("r", "l"):
             pts = [P[f"{s}_{k}"] for k in ("shoulder", "elbow", "wrist") if f"{s}_{k}" in P]
-            d.line(pts, fill=BLOCK_COLORS["shirt"], width=int(arm), joint="curve")
+            d.line(pts, fill=st["shirt"], width=int(arm), joint="curve")
             for x, y in pts[1:]:
-                d.ellipse([x - arm / 2, y - arm / 2, x + arm / 2, y + arm / 2], fill=BLOCK_COLORS["shirt"])
+                d.ellipse([x - arm / 2, y - arm / 2, x + arm / 2, y + arm / 2], fill=st["shirt"])
             if f"{s}_wrist" in P:
                 x, y = P[f"{s}_wrist"]
                 r = arm * 0.5
-                d.ellipse([x - r, y - r, x + r, y + r], fill=BLOCK_COLORS["skin"])
-        # 소품: 레이아웃이 지정하면 그 손에 덩어리로(예: {"prop": "cup", "hand": "r"})
+                d.ellipse([x - r, y - r, x + r, y + r], fill=st["skin"])
+        # 소품: 레이아웃이 지정하면 그 손(들)에 덩어리로
         prop = ch.get("prop")
-        if prop and f"{prop['hand']}_wrist" in P:
-            x, y = P[f"{prop['hand']}_wrist"]
+        if prop:
+            color = st.get(prop["kind"], (150, 110, 80))
             pw = hw * 0.55
-            d.rectangle([x - pw / 2, y - pw * 1.1, x + pw / 2, y + pw * 0.1],
-                        fill=BLOCK_COLORS.get(prop["kind"], (150, 110, 80)))
+            if prop["hand"] == "both" and "r_wrist" in P and "l_wrist" in P:
+                (x1, y1), (x2, y2) = P["r_wrist"], P["l_wrist"]
+                y = (y1 + y2) / 2
+                tall = hw * (1.35 if prop["kind"] == "paper" else 0.9)
+                d.rectangle([min(x1, x2) - pw * 0.3, y - tall, max(x1, x2) + pw * 0.3, y + pw * 0.15],
+                            fill=color, outline=(150, 140, 130) if prop["kind"] == "paper" else None,
+                            width=3)
+                for x, yy in (P["r_wrist"], P["l_wrist"]):   # 손은 소품 앞(쥐고 있는 모양)
+                    r = arm * 0.5
+                    d.ellipse([x - r, yy - r, x + r, yy + r], fill=st["skin"])
+            elif f"{prop['hand']}_wrist" in P:
+                x, y = P[f"{prop['hand']}_wrist"]
+                if prop["kind"] == "cookie":
+                    r = pw * 0.8          # 작으면 모델이 무시한다(실측: 0.45 → 쿠키 사라짐)
+                    d.ellipse([x - r, y - r * 1.9, x + r, y + r * 0.1], fill=color)
+                else:
+                    d.rectangle([x - pw / 2, y - pw * 1.1, x + pw / 2, y + pw * 0.1], fill=color)
+    # 세트(카운터 등)는 인물 앞
+    for item in layout.get("set", []):
+        x1, y1, x2, y2 = item["box"]
+        d.rectangle([x1 * W, y1 * H, x2 * W, y2 * H], fill=BLOCK_COLORS.get(item["kind"], (200, 180, 150)))
+    # 세트가 손을 가리면 쥐고 있는 소품이 사라지므로, 세트 위에 걸친 'both' 소품은 다시 앞에 그린다.
+    for ch in layout["characters"]:
+        prop = ch.get("prop")
+        if layout.get("set") and prop and prop["hand"] == "both" and prop.get("on_set"):
+            st = {**BLOCK_COLORS, **BLOCK_STYLES.get(ch["id"], {})}
+            P = {k: (v[0] * W, v[1] * H) for k, v in ch["pose"].items()}
+            hw = abs(P["l_ear"][0] - P["r_ear"][0]) if "l_ear" in P and "r_ear" in P else 0.16 * W
+            (x1, y1), (x2, y2) = P["r_wrist"], P["l_wrist"]
+            y = (y1 + y2) / 2
+            d.rectangle([min(x1, x2) - hw * 0.15, y - hw * 0.9, max(x1, x2) + hw * 0.15, y + hw * 0.1],
+                        fill=st[prop["kind"]])
+            for x, yy in (P["r_wrist"], P["l_wrist"]):
+                r = hw * 0.12
+                d.ellipse([x - r, yy - r, x + r, yy + r], fill=st["skin"])
     return img
 
 

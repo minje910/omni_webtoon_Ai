@@ -150,12 +150,23 @@ def run_generation(cfg: dict, jobs: list, offload: str = "sequential",
                    lora: str = None, lora_scale: float = 0.8) -> list:
     """
     jobs: [{prompt, negative?, seed, out_path, width?, height?, steps?, cfg?,
-            desaturate?, meta?}]  각 job 을 compel 롱프롬프트로 생성·저장.
+            desaturate?, meta?, init_image?, strength?}]  각 job 을 compel 롱프롬프트로 생성·저장.
     2단계: (1) offload 전에 모든 프롬프트 인코딩 → (2) offload 켜고 UNet 생성.
     compel 미설치 시 기존(잘림) 경로로 폴백.
+
+    init_image(PIL) 가 있으면 img2img(덩어리 밑그림 → 구도 고정). 실제 디노이즈 스텝이
+    steps×strength 로 줄지 않게 명목 스텝을 steps/strength 로 늘린다. 한 배치 안에서
+    txt2img·img2img 를 섞지 않는다(파이프라인 하나만 오프로딩하기 위해).
     """
     s = cfg["sampling"]
     pipe = load_pipeline(cfg, offload, lora=lora, lora_scale=lora_scale, defer_offload=True)
+    i2i = [j.get("init_image") is not None for j in jobs]
+    if any(i2i):
+        if not all(i2i):
+            raise ValueError("한 배치에서 txt2img 와 img2img(init_image) job 을 섞을 수 없습니다")
+        from diffusers import StableDiffusionXLImg2ImgPipeline
+        pipe = StableDiffusionXLImg2ImgPipeline(**pipe.components)
+        pipe.scheduler = EulerAncestralDiscreteScheduler.from_config(pipe.scheduler.config)
 
     use_compel = True
     encoded = []
@@ -175,9 +186,14 @@ def run_generation(cfg: dict, jobs: list, offload: str = "sequential",
     out_paths = []
     for idx, j in enumerate(jobs):
         gen = torch.Generator(device="cuda").manual_seed(int(j["seed"]))
-        kw = dict(width=j.get("width", s["width"]), height=j.get("height", s["height"]),
-                  num_inference_steps=j.get("steps", s["steps"]),
-                  guidance_scale=j.get("cfg", s["cfg"]), generator=gen)
+        steps = j.get("steps", s["steps"])
+        kw = dict(guidance_scale=j.get("cfg", s["cfg"]), generator=gen)
+        if j.get("init_image") is not None:
+            st = j.get("strength", 0.85)
+            kw.update(image=j["init_image"], strength=st, num_inference_steps=round(steps / st))
+        else:
+            kw.update(width=j.get("width", s["width"]), height=j.get("height", s["height"]),
+                      num_inference_steps=steps)
         t1 = time.perf_counter()
         if use_compel:
             cond, pooled, ncond, npooled = encoded[idx]

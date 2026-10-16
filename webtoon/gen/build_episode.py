@@ -21,6 +21,12 @@ CLAUDE.md §5 의 콘텐츠 계약을 그대로 만들어 주는 배치 스크�
     py -3.12 webtoon/gen/build_episode.py --episode kang_glucose --variants 2
     py -3.12 webtoon/gen/build_episode.py --episode kang_glucose --finalize 1
     py -3.12 webtoon/gen/build_episode.py --episode kang_glucose --dry-run
+    py -3.12 webtoon/gen/build_episode.py --episode kang_glucose --layout kang_glucose --variants 2
+
+`--layout` 을 주면 컷마다 레이아웃(webtoon/layouts/<id>.json)으로 덩어리 밑그림을 그려
+img2img(strength 기본 0.85, 2026-10-14 비교 최선)로 생성한다 → 머리 위치·크기·소품 손이
+4컷 내내 레이아웃대로 고정된다. 검토용 밑그림·말풍선 시트는 webtoon/out/episodes/ 에 남는다
+(앱 캐시의 image_path 는 여전히 말풍선 없는 원본 — 대사 오버레이는 앱/조판이 맡는다).
 """
 
 import argparse
@@ -40,6 +46,27 @@ DEFAULT_APP_ROOT = ROOT.parent / "health_webtoon_app"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import generate  # noqa: E402  (같은 폴더의 생성 유틸 재사용)
 import compose_strip  # noqa: E402  (대사 오버레이 조판)
+
+LAYOUTS_DIR = ROOT / "webtoon" / "layouts"
+REVIEW_DIR = ROOT / "webtoon" / "out" / "episodes"
+
+
+def load_layout(name: str) -> dict:
+    p = Path(name)
+    if not p.exists():
+        p = LAYOUTS_DIR / f"{name}.json"
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def panel_layout(layout: dict, ep: dict, i: int) -> dict:
+    """에피소드 레이아웃에서 i번 컷(1부터)을 layout_test 함수들이 받는 1컷 형태로 펼친다."""
+    entry = next((x for x in layout["panels"] if x["panel"] == i), None)
+    if entry is None:
+        raise ValueError(f"레이아웃에 {i}번 컷이 없습니다(--layout 은 전 컷을 덮어야 함)")
+    panel = ep["panels"][i - 1]
+    return {"canvas": layout["canvas"], **entry,
+            "bubbles": entry.get("bubbles") or [{"text": panel["caption"],
+                                                 "speaker": panel["character"]}]}
 
 
 def load_episode(name: str) -> dict:
@@ -71,10 +98,17 @@ def panel_prompt(cfg: dict, ep: dict, panel: dict) -> str:
     )
 
 
-def build_jobs(cfg: dict, ep: dict, out_dir: Path, stem: str, seed: int) -> list:
-    """한 세트(4컷)의 생성 job. **세트 내 전 컷이 동일 시드** — 일관성의 핵심."""
+def build_jobs(cfg: dict, ep: dict, out_dir: Path, stem: str, seed: int,
+               layout: dict = None, strength: float = None) -> list:
+    """한 세트(4컷)의 생성 job. **세트 내 전 컷이 동일 시드** — 일관성의 핵심.
+
+    layout 이 있으면 컷마다 덩어리 밑그림을 init_image 로 붙인다(img2img).
+    """
     jobs = []
     s = cfg["sampling"]
+    if layout is not None:
+        import layout_test
+        strength = strength or layout.get("strength", 0.85)
     for i, panel in enumerate(ep["panels"], start=1):
         mode = panel.get("mode", "gag")
         prompt = panel_prompt(cfg, ep, panel)
@@ -96,7 +130,58 @@ def build_jobs(cfg: dict, ep: dict, out_dir: Path, stem: str, seed: int) -> list
                 "character": panel["character"],
             },
         })
+        if layout is not None:
+            pl = panel_layout(layout, ep, i)
+            jobs[-1]["init_image"] = layout_test.draw_blocking(pl)
+            jobs[-1]["strength"] = strength
+            jobs[-1]["layout"] = pl
+            jobs[-1]["meta"].update(method="blocking_img2img", strength=strength,
+                                    layout=json.dumps(pl, ensure_ascii=False))
     return jobs
+
+
+def review_sheets(ep: dict, jobs: list) -> None:
+    """레이아웃 생성 결과 검토: 밑그림 시트 1장 + 세트별 '말풍선 얹은' 시트.
+
+    말풍선은 생성 이미지에서 얼굴을 다시 검출해 배치한다(layout_test 규칙 그대로).
+    앱 데이터 폴더를 어지럽히지 않게 전부 webtoon/out/episodes/<id>/ 에 쓴다.
+    """
+    import layout_test
+    rdir = REVIEW_DIR / ep.get("id", "episode")
+    rdir.mkdir(parents=True, exist_ok=True)
+    sets = {}
+    for j in jobs:
+        sets.setdefault(Path(j["out_path"]).stem.rsplit("_", 1)[0], []).append(j)
+    sketches = []
+    for j in next(iter(sets.values())):
+        sp = rdir / f"sketch_{j['meta']['panel']}.png"
+        j["init_image"].save(sp)
+        sketches.append(sp)
+    layout_test.contact_sheet(sketches, [f"{p.stem[-1]}컷 밑그림" for p in sketches],
+                              rdir / "sketches.png")
+    for stem, js in sets.items():
+        finals = []
+        for j in js:
+            src = Path(j["out_path"])
+            pl = j["layout"]
+            detected = {}
+            for ch in pl["characters"]:
+                try:
+                    hd = layout_test.detect_head(src, ch["pose"])
+                except Exception as e:  # noqa: BLE001  검출 실패는 레이아웃 폴백
+                    print(f"DETECT_FAIL {src.name}: {e}")
+                    hd = None
+                print(f"DETECT {src.name} {ch['id']}: {hd['src'] if hd else 'FAIL -> 레이아웃 폴백'}")
+                if hd:
+                    detected[ch["id"]] = hd
+            dst = rdir / f"{src.stem}_bubble.png"
+            for p in layout_test.render_bubbles(pl, src, dst, detected=detected):
+                print(f"BUBBLE {dst.name}: font={p['font_size']} overlap_face={p['overlap']}")
+            finals.append(dst)
+        sheet = rdir / f"{stem}_review.png"
+        layout_test.contact_sheet(finals, [f"{j['meta']['panel']}컷 seed {j['seed']}" for j in js],
+                                  sheet)
+        print(f"REVIEW_SHEET: {sheet}")
 
 
 def build_cache(ep: dict, image_paths: list) -> dict:
@@ -174,6 +259,10 @@ def main() -> None:
                     default="sequential")   # 4GB VRAM 기본값
     ap.add_argument("--lora", default=None)
     ap.add_argument("--lora-scale", type=float, default=0.8)
+    ap.add_argument("--layout", default=None,
+                    help="컷별 레이아웃 id/경로 → 덩어리 밑그림 img2img 로 구도 고정")
+    ap.add_argument("--strength", type=float, default=None,
+                    help="밑그림 img2img strength(기본=레이아웃 값, 없으면 0.85)")
     ap.add_argument("--dry-run", action="store_true", help="프롬프트만 출력하고 종료")
     ap.add_argument("--no-compose", action="store_true", help="완성본 조판 생략")
     ap.add_argument("--no-user-update", action="store_true",
@@ -182,6 +271,7 @@ def main() -> None:
 
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     ep = load_episode(args.episode)
+    layout = load_layout(args.layout) if args.layout else None
     storage = _storage(Path(args.app_root))
 
     day = args.date or date.today().isoformat()
@@ -204,7 +294,7 @@ def main() -> None:
     s0 = args.start_variant
     for v in range(s0, s0 + args.variants):
         seed = args.seed + (v - s0) * args.seed_step
-        jobs = build_jobs(cfg, ep, out_dir, f"{day}_v{v}", seed)
+        jobs = build_jobs(cfg, ep, out_dir, f"{day}_v{v}", seed, layout, args.strength)
         if only:
             jobs = [j for j in jobs if j["meta"]["panel"] in only]
         all_jobs += jobs
@@ -213,13 +303,29 @@ def main() -> None:
         m = j["meta"]
         print("\n[" + Path(j["out_path"]).stem + f"] seed={j['seed']} mode={m['mode']}")
         print("  ", j["prompt"])
+        if j.get("init_image") is not None:
+            print(f"   [blocking img2img strength={j['strength']}]")
     if args.dry_run:
+        if layout is not None:   # 밑그림만 미리 확인
+            import layout_test
+            rdir = REVIEW_DIR / ep.get("id", "episode")
+            rdir.mkdir(parents=True, exist_ok=True)
+            paths = []
+            for j in all_jobs[:len(ep["panels"])]:
+                sp = rdir / f"sketch_{j['meta']['panel']}.png"
+                j["init_image"].save(sp)
+                paths.append(sp)
+            layout_test.contact_sheet(paths, [f"{p.stem[-1]}컷 밑그림" for p in paths],
+                                      rdir / "sketches.png")
+            print(f"SKETCHES: {rdir / 'sketches.png'}")
         return
 
     t0 = time.perf_counter()
     generate.run_generation(cfg, all_jobs, offload=args.offload,
                             lora=args.lora, lora_scale=args.lora_scale)
     print(f"TOTAL_SECONDS: {time.perf_counter()-t0:.1f}")
+    if layout is not None:
+        review_sheets(ep, all_jobs)
 
     if only:
         # 세트가 불완전하므로 자동 확정하지 않는다. 컷별로 골라 --finalize 로 확정할 것.

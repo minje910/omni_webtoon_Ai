@@ -204,8 +204,11 @@ def build_cache(ep: dict, image_paths: list) -> dict:
 
 
 def finalize(ep: dict, storage, out_dir: Path, day: str, variant,
-             user: str, update_user: bool, compose: bool) -> None:
-    """고른 세트를 확정: 최종 파일명으로 복사 → 캐시 저장 → 완성본 조판.
+             user: str, update_user: bool, compose: bool, layout: dict = None) -> None:
+    """고른 세트를 확정: 최종 파일명으로 복사(+배경 합성) → 캐시 저장 → 완성본 조판.
+
+    layout 의 컷에 "background": "<장소>" 가 있으면 단색 배경 인물 컷을 오려 확정 배경
+    (build_background.py --select)에 얹은 것을 최종 컷으로 쓴다. 세트 원본(v*)은 그대로 둔다.
 
     variant 는 정수(세트 전체) 또는 컷별 세트 번호 리스트(예: [4,4,5,4]).
     한 컷만 다시 뽑아 끼워 넣을 때 쓴다 — 시드·태그가 같으면 섞어도 일관성이 유지된다.
@@ -216,7 +219,16 @@ def finalize(ep: dict, storage, out_dir: Path, day: str, variant,
     for i in range(1, n + 1):
         src = out_dir / f"{day}_v{variants[i-1]}_{i}.png"
         dst = out_dir / f"{day}_{i}.png"
-        shutil.copyfile(src, dst)
+        entry = next((x for x in (layout or {}).get("panels", []) if x["panel"] == i), {})
+        if entry.get("background"):
+            import compose_background as cb
+            bg = cb.selected_background(entry["background"])
+            c = json.loads(CONFIG.read_text(encoding="utf-8")).get("background_compose", {})
+            fact = ep["panels"][i - 1].get("mode") == "fact"
+            cb.compose(src, bg, c, desaturate=fact).save(dst)
+            print(f"BACKGROUND: {i}컷 <- {bg.name}")
+        else:
+            shutil.copyfile(src, dst)
         finals.append(str(dst))
 
     cache = build_cache(ep, finals)
@@ -283,7 +295,7 @@ def main() -> None:
 
     if args.finalize is not None:
         finalize(ep, storage, out_dir, day, parse_variant(args.finalize), args.user,
-                 not args.no_user_update, not args.no_compose)
+                 not args.no_user_update, not args.no_compose, layout)
         return
 
     only = None
@@ -333,7 +345,7 @@ def main() -> None:
         return
 
     finalize(ep, storage, out_dir, day, parse_variant(args.pick), args.user,
-             not args.no_user_update, not args.no_compose)
+             not args.no_user_update, not args.no_compose, layout)
 
 
 if __name__ == "__main__":

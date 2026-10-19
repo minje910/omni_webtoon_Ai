@@ -92,7 +92,7 @@ BLOCK_COLORS = {"bg": (232, 216, 196), "skin": (246, 222, 202), "hair": (25, 25,
 BLOCK_STYLES = {
     "kang_manager": {"hair": (25, 25, 30), "shirt": (238, 238, 240), "tie": (196, 40, 50)},
     "oh_pharmacist": {"hair": (85, 55, 38), "shirt": (246, 246, 248), "tie": None,
-                      "inner": (240, 175, 190)},
+                      "inner": (240, 175, 190), "eyes": (60, 40, 30)},
 }
 
 
@@ -132,6 +132,13 @@ def draw_blocking(layout: dict) -> Image.Image:
         d.ellipse([nx - hw / 2, top, nx + hw / 2, chin], fill=st["skin"])
         d.chord([nx - hw * 0.54, top - hw * 0.08, nx + hw * 0.54, top + hw * 0.95],
                 180, 360, fill=st["hair"])
+        # 눈동자 점: 안경 캐릭터는 빈 얼굴이면 안경알을 흰색으로 칠해 버린다(실측) → 눈을 박아 둔다
+        if st.get("eyes"):
+            er = hw * 0.075
+            for k in ("r_eye", "l_eye"):
+                if k in P:
+                    ex, ey = P[k]
+                    d.ellipse([ex - er, ey - er * 1.3, ex + er, ey + er * 1.3], fill=st["eyes"])
         # 깃 + 넥타이(또는 깃 안쪽 블라우스 V)
         if st.get("tie") is None and st.get("inner"):
             d.polygon([(nx - nw * 1.1, sy - 4), (nx, sy + hw * 0.75), (nx + nw * 1.1, sy - 4)],

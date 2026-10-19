@@ -25,6 +25,7 @@
   "background_style_tags": "clean korean webtoon style, flat color, thick outlines, soft cel shading, pastel colors, scenery, no humans, (eye level view)1.2, (straight-on front view)1.2, simple clean background art",
   "background_negative": "lowres, worst quality, low quality, low score, bad score, average score, blurry, signature, watermark, username, text, letters, logo, korean text, english text, label text, sign text, writing, 1girl, 1boy, person, people, human, character, crowd, silhouette, photorealistic, 3d, realism, realistic, cluttered, messy, busy background, many small objects, debris, dramatic lighting, neon lighting, colored lighting, harsh shadows, high contrast, books, bookshelf, library, bookstore, cardboard boxes, warehouse, people, fisheye, dutch angle, from above, from below, dark, night",
   "backgrounds": {
+    "office": "korean company office interior, (rows of office desks with computer monitors)1.2, low gray cubicle partitions, (large window with white blinds)1.2, potted plant, white walls, fluorescent ceiling light, daytime, tidy, calm",
     "pharmacy": "korean pharmacy interior, (white pharmacy display shelves)1.3, (rows of small colorful medicine boxes)1.3, pill boxes, medicine packages, bright clean store, soft daylight, tidy, calm"
   },
   "background_compose": {

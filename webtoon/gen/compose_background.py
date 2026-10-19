@@ -44,6 +44,7 @@ def cutout_mask(panel: Image.Image, tol: int) -> np.ndarray:
     wall = np.median(rgb[: h // 10].reshape(-1, 3), axis=0)     # 상단 10% = 벽 색
     ff = np.zeros((h + 2, w + 2), np.uint8)
     img = rgb.copy()
+    # 아래 테두리는 시드로 쓰지 않는다: 화면 밖으로 잘린 셔츠 밑단은 외곽선이 없어 필이 번진다(실측)
     seeds = [(x, 0) for x in range(0, w, 16)]
     seeds += [(0, y) for y in range(0, h, 16)] + [(w - 1, y) for y in range(0, h, 16)]
     for x, y in seeds:

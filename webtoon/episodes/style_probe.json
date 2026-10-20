@@ -1,0 +1,67 @@
+{
+  "id": "style_probe",
+  "_note": "화풍 유지 시험: 자세·표정·시점·카메라 거리 변화(6컷). 확정본과 무관.",
+  "topic": "질환 케어 및 예방",
+  "params": {
+    "panels": 4,
+    "fear_level": 3,
+    "quality": "standard"
+  },
+  "framing": "upper body shot, facing viewer, centered, (plain beige background)1.4, (light beige background)1.3, simple background",
+  "panels": [
+    {
+      "character": "kang_manager",
+      "speaker": "강부장",
+      "mode": "gag",
+      "expression": "(confident grin)1.2, raised eyebrows",
+      "scene": "standing with arms relaxed at his sides",
+      "framing": "upper body shot, (three-quarter view)1.3, (body turned slightly to the side)1.2, looking at viewer, (plain beige background)1.4, (light beige background)1.3, simple background",
+      "caption": "시험1: 3/4 각도"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "강부장",
+      "mode": "gag",
+      "expression": "(wide open mouth)1.3, about to bite, (excited eyes)1.1, raised eyebrows",
+      "scene": "holding one (round chocolate chip cookie)1.3 right in front of his open mouth, about to take a big bite",
+      "caption": "시험2: 한 입 직전"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "강부장",
+      "mode": "gag",
+      "expression": "slightly worried, closed mouth",
+      "scene": "standing with arms relaxed at his sides",
+      "framing": "upper body shot, (from side)1.3, (profile)1.3, looking to the side, (plain beige background)1.4, (light beige background)1.3, simple background",
+      "caption": "시험3: 옆모습"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "강부장",
+      "mode": "gag",
+      "expression": "(shocked face)1.3, wide eyes, small pupils, open mouth, (sweatdrop)1.1",
+      "scene": "",
+      "framing": "(close-up)1.3, face and shoulders, portrait, facing viewer, centered, (plain beige background)1.4, (light beige background)1.3, simple background",
+      "caption": "시험4: 클로즈업 놀람"
+    },
+    {
+      "character": "oh_pharmacist",
+      "speaker": "오약사",
+      "mode": "gag",
+      "expression": "(gentle warm smile)1.2, calm kind eyes",
+      "scene": "standing behind a pharmacy counter, (leaning forward slightly)1.1, (handing a plain paper bag to the side with one hand)1.2",
+      "framing": "upper body shot, looking to the side, (plain beige background)1.4, (light beige background)1.3, simple background",
+      "negative_extra": "young woman, young girl, teenage face, hand near face, touching glasses, pointing finger, floating glasses, no glasses, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, package text, huge glasses, oversized glasses, thick frame glasses, goggles, angry, frowning, furrowed brow, glaring, scowl, kimono, hanbok, japanese clothes, bathrobe, wrap collar, red nose, orange nose, nose ornament, clown nose, opaque lenses, white lenses, blank lenses, reflective lenses, lens glare, sunglasses, sweater, v-neck sweater, knit sweater, cardigan, collarless coat",
+      "caption": "시험5: 약봉투 건네기"
+    },
+    {
+      "character": "oh_pharmacist",
+      "speaker": "오약사",
+      "mode": "gag",
+      "expression": "(laughing)1.3, open mouth smile, eyes open, raised eyebrows",
+      "scene": "standing behind a pharmacy counter, both hands resting on the counter",
+      "negative_extra": "young woman, young girl, teenage face, hand near face, touching glasses, pointing finger, floating glasses, no glasses, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, package text, huge glasses, oversized glasses, thick frame glasses, goggles, angry, frowning, furrowed brow, glaring, scowl, kimono, hanbok, japanese clothes, bathrobe, wrap collar, red nose, orange nose, nose ornament, clown nose, opaque lenses, white lenses, blank lenses, reflective lenses, lens glare, sunglasses, sweater, v-neck sweater, knit sweater, cardigan, collarless coat",
+      "caption": "시험6: 크게 웃음"
+    }
+  ]
+}

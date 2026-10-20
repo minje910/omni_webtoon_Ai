@@ -15,7 +15,7 @@ from pathlib import Path
 import torch
 from diffusers import EulerAncestralDiscreteScheduler, StableDiffusionXLPipeline
 from huggingface_hub import hf_hub_download
-from PIL import PngImagePlugin
+from PIL import Image, PngImagePlugin
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "webtoon" / "prompts" / "style.json"
@@ -146,8 +146,25 @@ def encode(compel, prompt: str, negative: str):
     return cond, pooled, ncond, npooled
 
 
+def _load_ip_adapter(pipe, ip: dict) -> None:
+    """IP-Adapter(화풍 기준 그림). mode=style 이면 InstantStyle 방식으로 SDXL up_blocks.0
+    attentions.1 에만 주입 → 화풍(선·채색)만 따르고 얼굴·구도는 덜 끌려온다.
+    오프로딩·img2img 변환 '전에' 불러야 image_encoder 가 컴포넌트로 함께 넘어간다."""
+    pipe.load_ip_adapter(ip["repo"], subfolder=ip["subfolder"], weight_name=ip["weight"],
+                         image_encoder_folder=ip["image_encoder_folder"])
+    _set_ip_scale(pipe, ip)
+
+
+def _set_ip_scale(pipe, ip: dict) -> None:
+    s = ip.get("scale", 0.6)
+    if ip.get("mode", "style") == "style":
+        pipe.set_ip_adapter_scale({"up": {"block_0": [0.0, s, 0.0]}})
+    else:
+        pipe.set_ip_adapter_scale(s)
+
+
 def run_generation(cfg: dict, jobs: list, offload: str = "sequential",
-                   lora: str = None, lora_scale: float = 0.8) -> list:
+                   lora: str = None, lora_scale: float = 0.8, ip_adapter: dict = None) -> list:
     """
     jobs: [{prompt, negative?, seed, out_path, width?, height?, steps?, cfg?,
             desaturate?, meta?, init_image?, strength?}]  각 job 을 compel 롱프롬프트로 생성·저장.
@@ -160,6 +177,10 @@ def run_generation(cfg: dict, jobs: list, offload: str = "sequential",
     """
     s = cfg["sampling"]
     pipe = load_pipeline(cfg, offload, lora=lora, lora_scale=lora_scale, defer_offload=True)
+    ip_image = None
+    if ip_adapter:
+        _load_ip_adapter(pipe, ip_adapter)
+        ip_image = Image.open(ip_adapter["image"]).convert("RGB")
     i2i = [j.get("init_image") is not None for j in jobs]
     if any(i2i):
         if not all(i2i):
@@ -167,6 +188,8 @@ def run_generation(cfg: dict, jobs: list, offload: str = "sequential",
         from diffusers import StableDiffusionXLImg2ImgPipeline
         pipe = StableDiffusionXLImg2ImgPipeline(**pipe.components)
         pipe.scheduler = EulerAncestralDiscreteScheduler.from_config(pipe.scheduler.config)
+        if ip_adapter:
+            _set_ip_scale(pipe, ip_adapter)
 
     use_compel = True
     encoded = []
@@ -188,6 +211,8 @@ def run_generation(cfg: dict, jobs: list, offload: str = "sequential",
         gen = torch.Generator(device="cuda").manual_seed(int(j["seed"]))
         steps = j.get("steps", s["steps"])
         kw = dict(guidance_scale=j.get("cfg", s["cfg"]), generator=gen)
+        if ip_image is not None:
+            kw["ip_adapter_image"] = ip_image
         if j.get("init_image") is not None:
             st = j.get("strength", 0.85)
             kw.update(image=j["init_image"], strength=st, num_inference_steps=round(steps / st))

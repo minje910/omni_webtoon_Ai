@@ -87,11 +87,13 @@ def _storage(app_root: Path):
 def panel_prompt(cfg: dict, ep: dict, panel: dict) -> str:
     """컷 프롬프트. 순서: 캐릭터(상수) → rating → 표정 → 장면 → 프레이밍 → 스타일 → 품질.
 
+    프레이밍은 컷의 "framing" 이 있으면 그것, 없으면 에피소드 공통값(시선·고개 방향을 컷별로).
+
     표정을 장면보다 앞에 두어, 같은 시드에서도 표정이 확실히 반영되게 한다.
     """
     detail = ", ".join(x for x in (panel.get("expression", ""),
                                    panel.get("scene", ""),
-                                   ep.get("framing", "")) if x)
+                                   panel.get("framing", ep.get("framing", ""))) if x)
     return generate.build_prompt(
         cfg, panel["character"], detail, panel.get("rating", "general"),
         style="omnibus", mode=panel.get("mode", "gag"),
@@ -275,6 +277,10 @@ def main() -> None:
                     help="컷별 레이아웃 id/경로 → 덩어리 밑그림 img2img 로 구도 고정")
     ap.add_argument("--strength", type=float, default=None,
                     help="밑그림 img2img strength(기본=레이아웃 값, 없으면 0.85)")
+    ap.add_argument("--ip-adapter-image", default=None,
+                    help="화풍 기준 그림(IP-Adapter). 설정은 style.json ip_adapter")
+    ap.add_argument("--ip-adapter-scale", type=float, default=None,
+                    help="IP-Adapter 강도(기본=style.json ip_adapter.scale)")
     ap.add_argument("--dry-run", action="store_true", help="프롬프트만 출력하고 종료")
     ap.add_argument("--no-compose", action="store_true", help="완성본 조판 생략")
     ap.add_argument("--no-user-update", action="store_true",
@@ -333,8 +339,16 @@ def main() -> None:
         return
 
     t0 = time.perf_counter()
+    ip = None
+    if args.ip_adapter_image:
+        ip = {**cfg.get("ip_adapter", {}), "image": args.ip_adapter_image}
+        if args.ip_adapter_scale is not None:
+            ip["scale"] = args.ip_adapter_scale
+        for j in all_jobs:
+            j["meta"].update(ip_adapter_image=Path(ip["image"]).name,
+                             ip_adapter_scale=ip.get("scale"), ip_adapter_mode=ip.get("mode"))
     generate.run_generation(cfg, all_jobs, offload=args.offload,
-                            lora=args.lora, lora_scale=args.lora_scale)
+                            lora=args.lora, lora_scale=args.lora_scale, ip_adapter=ip)
     print(f"TOTAL_SECONDS: {time.perf_counter()-t0:.1f}")
     if layout is not None:
         review_sheets(ep, all_jobs)

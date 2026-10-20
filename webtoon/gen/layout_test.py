@@ -130,7 +130,9 @@ def draw_blocking(layout: dict) -> Image.Image:
         nw = hw * 0.42
         d.rectangle([nx - nw / 2, chin - hw * 0.15, nx + nw / 2, sy + 4], fill=st["skin"])
         d.ellipse([nx - hw / 2, top, nx + hw / 2, chin], fill=st["skin"])
-        d.chord([nx - hw * 0.54, top - hw * 0.08, nx + hw * 0.54, top + hw * 0.95],
+        # head_down(0~1): 고개를 숙이면 정수리가 보이고 머리카락이 이마를 더 덮는다
+        hd = ch.get("head_down", 0)
+        d.chord([nx - hw * 0.54, top - hw * 0.08, nx + hw * 0.54, top + hw * (0.95 + 0.45 * hd)],
                 180, 360, fill=st["hair"])
         # 눈동자 점: 안경 캐릭터는 빈 얼굴이면 안경알을 흰색으로 칠해 버린다(실측) → 눈을 박아 둔다
         if st.get("eyes"):

@@ -85,7 +85,7 @@ def draw_pose(layout: dict) -> Image.Image:
 BLOCK_COLORS = {"bg": (232, 216, 196), "skin": (246, 222, 202), "hair": (25, 25, 30),
                 "shirt": (238, 238, 240), "tie": (196, 40, 50), "cup": (150, 110, 80),
                 "cookie": (110, 70, 45), "paper": (250, 250, 248), "bag": (205, 180, 140),
-                "counter": (214, 186, 150)}
+                "counter": (214, 186, 150), "can": (40, 110, 210), "phone": (40, 40, 46)}
 
 # 캐릭터별 덩어리 색 — style.json 외모 태그와 맞춘다(색이 어긋나면 img2img 가 그 색을 따라간다).
 # tie=None 이면 넥타이 대신 깃 안쪽 inner 색(블라우스 등)을 V 로 보인다.
@@ -93,6 +93,9 @@ BLOCK_STYLES = {
     "kang_manager": {"hair": (25, 25, 30), "shirt": (238, 238, 240), "tie": (196, 40, 50)},
     "oh_pharmacist": {"hair": (85, 55, 38), "shirt": (246, 246, 248), "tie": None,
                       "inner": (240, 175, 190), "eyes": (60, 40, 30)},
+    # 후드티: 넥타이 없음 + 목 뒤 후드 덩어리(hood) + 둥근 목선 안쪽 흰 티(inner_round)
+    "cha_youth": {"hair": (25, 25, 30), "shirt": (165, 165, 172), "tie": None,
+                  "hood": (150, 150, 158), "inner_round": (245, 245, 245)},
 }
 
 
@@ -126,8 +129,11 @@ def draw_blocking(layout: dict) -> Image.Image:
                   fill=st["shirt"])
         d.ellipse([P["r_shoulder"][0] - arm * 0.6, sy - arm * 0.5,
                    P["l_shoulder"][0] + arm * 0.6, sy + arm * 0.9], fill=st["shirt"])
-        # 목 → 머리
         nw = hw * 0.42
+        # 후드(목 뒤 접힌 모자): 머리보다 먼저 그려 목·머리에 가리게 한다
+        if st.get("hood"):
+            d.ellipse([nx - hw * 0.75, sy - hw * 0.35, nx + hw * 0.75, sy + hw * 0.3], fill=st["hood"])
+        # 목 → 머리
         d.rectangle([nx - nw / 2, chin - hw * 0.15, nx + nw / 2, sy + 4], fill=st["skin"])
         d.ellipse([nx - hw / 2, top, nx + hw / 2, chin], fill=st["skin"])
         d.chord([nx - hw * 0.54, top - hw * 0.08, nx + hw * 0.54, top + hw * 0.95],
@@ -140,7 +146,10 @@ def draw_blocking(layout: dict) -> Image.Image:
                     ex, ey = P[k]
                     d.ellipse([ex - er, ey - er * 1.3, ex + er, ey + er * 1.3], fill=st["eyes"])
         # 깃 + 넥타이(또는 깃 안쪽 블라우스 V)
-        if st.get("tie") is None and st.get("inner"):
+        if st.get("inner_round"):                       # 후드티 둥근 목선(티셔츠)
+            d.chord([nx - nw * 0.9, sy - hw * 0.25, nx + nw * 0.9, sy + hw * 0.2],
+                    0, 180, fill=st["inner_round"])
+        elif st.get("tie") is None and st.get("inner"):
             d.polygon([(nx - nw * 1.1, sy - 4), (nx, sy + hw * 0.75), (nx + nw * 1.1, sy - 4)],
                       fill=st["inner"])
         else:
@@ -179,6 +188,11 @@ def draw_blocking(layout: dict) -> Image.Image:
                 if prop["kind"] == "cookie":
                     r = pw * 0.8          # 작으면 모델이 무시한다(실측: 0.45 → 쿠키 사라짐)
                     d.ellipse([x - r, y - r * 1.9, x + r, y + r * 0.1], fill=color)
+                elif prop["kind"] in ("can", "phone"):   # 세로로 긴 소품(캔·휴대폰)
+                    w2, h2 = (pw * 0.32, pw * 1.5) if prop["kind"] == "can" else (pw * 0.3, pw * 1.05)
+                    d.rectangle([x - w2, y - h2, x + w2, y + pw * 0.1], fill=color)
+                    r = arm * 0.5                         # 손은 소품 앞(쥐고 있는 모양)
+                    d.ellipse([x - r, y - r, x + r, y + r], fill=st["skin"])
                 else:
                     d.rectangle([x - pw / 2, y - pw * 1.1, x + pw / 2, y + pw * 0.1], fill=color)
     # 세트(카운터 등)는 인물 앞

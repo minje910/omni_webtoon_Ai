@@ -1,0 +1,59 @@
+{
+  "id": "cha_caffeine",
+  "topic": "수면 테크 및 웰침구",
+  "title": "차지원의 \"젊으니까 밤샘은 괜찮아\"",
+  "lead": "cha_youth",
+  "knowledge": "카페인은 몸에서 절반이 빠지는 데 보통 5시간 안팎이 걸려, 저녁에 마신 에너지드링크는 새벽까지 각성 상태를 남깁니다. 성인 카페인 권장 상한은 하루 400mg인데, 에너지드링크 몇 캔에 커피까지 더하면 쉽게 넘깁니다. 잠은 '버티면 되는 시간'이 아니라 뇌와 몸이 회복하는 시간입니다.",
+  "fear_text": "차지원처럼 '젊으니까 하루 이틀 밤새도 괜찮다'며 카페인으로 버티면, 잠드는 리듬 자체가 무너져 쉬는 날에도 잠이 오지 않는 불면이 굳어지기 쉽습니다. 수면 부족이 쌓이면 집중력과 기억력이 떨어져 정작 중요한 시험·면접을 망치고, 두근거림·불안이 잦아지며 혈압·우울 위험도 함께 올라갑니다.",
+  "action_plan": [
+    "카페인(커피·에너지드링크)은 오후 2시 이후로는 끊기",
+    "에너지드링크 라벨의 카페인 함량을 확인해 하루 합계 400mg 넘기지 않기",
+    "잠자리 30분 전엔 휴대폰을 침대 밖에 두고 조명 낮추기",
+    "밤샘한 다음 날도 기상 시간은 평소대로 지키고 낮잠은 20분 이내로"
+  ],
+  "params": {
+    "panels": 4,
+    "fear_level": 3,
+    "quality": "standard"
+  },
+  "_consistency_note": "kang_glucose 와 같은 원칙 — 1~3컷 동일 시드·프레이밍·배경색, 표정·소품만 바꾼다. 4컷 오약사는 kang_glucose 4컷과 같은 프롬프트(seed 3000 확정 레시피)를 재사용한다.",
+  "framing": "upper body shot, facing viewer, centered, (plain beige background)1.4, (light beige background)1.3, simple background",
+  "panels": [
+    {
+      "character": "cha_youth",
+      "speaker": "차지원",
+      "mode": "gag",
+      "expression": "confident cocky grin, eyebrows raised, mouth open smile",
+      "scene": "holding one (tall blue energy drink can)1.3 with one hand, showing it to viewer",
+      "negative_extra": "brown hair, light brown hair, grey hair, blonde hair, long hair, hood up, hat, beanie, old man, middle-aged man, wrinkles, beard, stubble, gaunt face, thin face, angry expression, frowning, green background, mint background, blue background, white background, colored background, gradient background, child, boy, shota, young face, boyish face, school student, schoolboy, school uniform, big round eyes, moe face, baby face, chubby cheeks, necktie, dress shirt, suit, jacket, hoodie strings blob, text, letters, logo, printed text, label text, english text, korean text, brand logo, two cans, multiple cans, coffee cup, duplicate object, holding two objects",
+      "caption": "자소서 마감 D-1! 에너지드링크 세 캔이면 밤샘 거뜬하지~ 젊으니까!"
+    },
+    {
+      "character": "cha_youth",
+      "speaker": "차지원",
+      "mode": "gag",
+      "expression": "relaxed lazy smile, happy eyes, mouth visible",
+      "scene": "holding a (black smartphone)1.3 with one hand near the chest, phone clearly visible",
+      "negative_extra": "brown hair, light brown hair, grey hair, blonde hair, long hair, hood up, hat, beanie, old man, middle-aged man, wrinkles, beard, stubble, gaunt face, thin face, angry expression, frowning, green background, mint background, blue background, white background, colored background, gradient background, child, boy, shota, young face, boyish face, school student, schoolboy, school uniform, big round eyes, moe face, baby face, chubby cheeks, necktie, dress shirt, suit, jacket, hoodie strings blob, text, letters, logo, printed text, label text, english text, korean text, brand logo, can, cup, drink, two phones, multiple phones, hand covering mouth, object covering face",
+      "caption": "새벽 4시… 누우면 바로 잘 거니까 쇼츠 딱 하나만 더~"
+    },
+    {
+      "character": "cha_youth",
+      "speaker": "차지원",
+      "mode": "fact",
+      "expression": "worried face, lowered eyebrows, slightly open mouth, no smile, tired young man, (adult face)1.3",
+      "scene": "(pressing one hand flat on his own chest)1.3, other arm down, empty hands",
+      "negative_extra": "brown hair, light brown hair, grey hair, blonde hair, long hair, hood up, hat, beanie, old man, middle-aged man, wrinkles, beard, stubble, gaunt face, thin face, angry expression, frowning, green background, mint background, blue background, white background, colored background, gradient background, child, boy, shota, young face, boyish face, school student, schoolboy, school uniform, big round eyes, moe face, baby face, chubby cheeks, necktie, dress shirt, suit, jacket, hoodie strings blob, text, letters, logo, printed text, label text, english text, korean text, brand logo, scowl, furrowed brow, glaring, sinister, can, cup, phone, holding object",
+      "caption": "…심장이 왜 이렇게 쿵쿵대지. 눈은 감기는데 잠이 안 와."
+    },
+    {
+      "character": "oh_pharmacist",
+      "speaker": "오약사",
+      "mode": "gag",
+      "expression": "(gentle warm smile)1.2, calm kind eyes, relaxed eyebrows",
+      "scene": "standing behind a pharmacy counter, holding a plain medicine paper bag with both hands on the counter",
+      "negative_extra": "young woman, young girl, teenage face, hand near face, touching glasses, pointing finger, floating glasses, no glasses, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, package text, huge glasses, oversized glasses, thick frame glasses, goggles, angry, frowning, furrowed brow, glaring, scowl, kimono, hanbok, japanese clothes, bathrobe, wrap collar, red nose, orange nose, nose ornament, clown nose, opaque lenses, white lenses, blank lenses, reflective lenses, lens glare, sunglasses, sweater, v-neck sweater, knit sweater, cardigan, collarless coat",
+      "caption": "지원 씨, 카페인은 절반 빠지는 데만 5시간이에요. 오후 2시 이후엔 끊기! 잠은 버티는 게 아니라 충전이에요."
+    }
+  ]
+}

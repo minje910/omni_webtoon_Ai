@@ -96,6 +96,9 @@ BLOCK_STYLES = {
     # 후드티: 넥타이 없음 + 목 뒤 후드 덩어리(hood) + 둥근 목선 안쪽 흰 티(inner_round)
     "cha_youth": {"hair": (25, 25, 30), "shirt": (165, 165, 172), "tie": None,
                   "hood": (150, 150, 158), "inner_round": (245, 245, 245)},
+    # 형광 핑크 바람막이(지퍼 잠금 → 깃 V 없음) + 핑크 바이저 띠, 갈색 곱슬 단발
+    "myung_aunt": {"hair": (95, 62, 48), "shirt": (238, 96, 150), "tie": None,
+                   "visor": (236, 40, 130), "zip": (230, 110, 40)},
 }
 
 
@@ -138,6 +141,9 @@ def draw_blocking(layout: dict) -> Image.Image:
         d.ellipse([nx - hw / 2, top, nx + hw / 2, chin], fill=st["skin"])
         d.chord([nx - hw * 0.54, top - hw * 0.08, nx + hw * 0.54, top + hw * 0.95],
                 180, 360, fill=st["hair"])
+        # 바이저: 이마 위 띠(머리카락 위에 그려 위치를 고정)
+        if st.get("visor"):
+            d.rectangle([nx - hw * 0.56, top + hw * 0.02, nx + hw * 0.56, top + hw * 0.22], fill=st["visor"])
         # 눈동자 점: 안경 캐릭터는 빈 얼굴이면 안경알을 흰색으로 칠해 버린다(실측) → 눈을 박아 둔다
         if st.get("eyes"):
             er = hw * 0.075
@@ -152,6 +158,8 @@ def draw_blocking(layout: dict) -> Image.Image:
         elif st.get("tie") is None and st.get("inner"):
             d.polygon([(nx - nw * 1.1, sy - 4), (nx, sy + hw * 0.75), (nx + nw * 1.1, sy - 4)],
                       fill=st["inner"])
+        elif st.get("zip"):                              # 지퍼 잠근 점퍼: 가운데 지퍼선만
+            d.line([(nx, sy - hw * 0.1), (nx, min(hy, H))], fill=st["zip"], width=max(3, int(hw * 0.05)))
         else:
             d.polygon([(nx - nw * 0.9, sy - 4), (nx, sy + hw * 0.35), (nx + nw * 0.9, sy - 4)],
                       fill=st["shirt"])

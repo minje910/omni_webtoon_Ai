@@ -1,0 +1,59 @@
+{
+  "id": "myung_supplement",
+  "topic": "신체 건강 및 영양",
+  "title": "명이모의 \"몸에 좋다니까 다 먹어야지!\"",
+  "lead": "myung_aunt",
+  "knowledge": "비타민A·D·E·K 같은 지용성 비타민은 소변으로 잘 빠지지 않고 몸에 쌓입니다. 종합비타민·눈 영양제·피부 영양제에는 같은 성분이 겹쳐 들어 있는 경우가 많아, 여러 제품을 함께 먹으면 하루 상한 섭취량(비타민A 성인 3,000㎍RAE)을 넘기기 쉽습니다.",
+  "fear_text": "명이모처럼 '좋다는 건 다' 겹쳐 먹으면 같은 성분이 중복돼 상한을 넘기 쉽고, 몸에 쌓인 지용성 비타민은 두통·메스꺼움·간 부담으로 이어질 수 있습니다. 먹는 약이 있다면 영양제와 서로 영향을 주기도 합니다.",
+  "action_plan": [
+    "제품마다 성분표를 보고 겹치는 성분을 표시하기",
+    "영양제는 목적별로 꼭 필요한 것만 2~3개로 줄이기",
+    "먹는 약이 있으면 약사·의사에게 영양제 목록 보여주기",
+    "이상 증상이 생기면 복용을 멈추고 상담하기"
+  ],
+  "params": {
+    "panels": 4,
+    "fear_level": 3,
+    "quality": "standard"
+  },
+  "_consistency_note": "kang_glucose·cha_caffeine 과 같은 원칙 — 1~3컷 동일 시드·프레이밍·배경색, 표정·소품만 바꾼다. 4컷 오약사는 seed 3000 확정 레시피 재사용.",
+  "framing": "upper body shot, facing viewer, centered, (plain beige background)1.4, (light beige background)1.3, simple background",
+  "panels": [
+    {
+      "character": "myung_aunt",
+      "speaker": "명이모",
+      "mode": "gag",
+      "expression": "confident proud smile, smiling eyes, eyebrows raised, mouth open smile",
+      "scene": "holding a (paper shopping bag full of supplement bottles)1.3 with both hands in front of chest, showing it to viewer",
+      "negative_extra": "black hair, straight hair, long hair, blonde hair, grey hair, white hair, young woman, young girl, teenage face, child, girl, moe face, baby face, big round eyes, man, male, beard, old woman, elderly, wrinkled face, angry expression, frowning, green background, mint background, blue background, white background, colored background, gradient background, school uniform, dress shirt, necktie, suit, hoodie, text, letters, logo, printed text, label text, english text, korean text, brand logo, phone, cup, can, holding two bags",
+      "caption": "유튜브에서 그러는데 눈엔 루테인, 피부엔 비타민A, 면역엔 종합비타민! 좋다는 건 다 챙겨야지~"
+    },
+    {
+      "character": "myung_aunt",
+      "speaker": "명이모",
+      "mode": "gag",
+      "expression": "excited happy face, bright smile, mouth open, eyebrows raised",
+      "scene": "holding a (black smartphone)1.3 with one hand near the chest, phone clearly visible",
+      "negative_extra": "black hair, straight hair, long hair, blonde hair, grey hair, white hair, young woman, young girl, teenage face, child, girl, moe face, baby face, big round eyes, man, male, beard, old woman, elderly, wrinkled face, angry expression, frowning, green background, mint background, blue background, white background, colored background, gradient background, school uniform, dress shirt, necktie, suit, hoodie, text, letters, logo, printed text, label text, english text, korean text, brand logo, bag, bottle, cup, can, two phones, multiple phones, hand covering mouth, object covering face",
+      "caption": "단톡방 언니가 이것도 좋대! 우리 식구 것까지 하나 더 주문~"
+    },
+    {
+      "character": "myung_aunt",
+      "speaker": "명이모",
+      "mode": "fact",
+      "expression": "worried face, troubled eyebrows, slightly open mouth, no smile, uneasy",
+      "scene": "(fingertips touching her own temple)1.3, headache, other arm down, empty hands",
+      "negative_extra": "black hair, straight hair, long hair, blonde hair, grey hair, white hair, young woman, young girl, teenage face, child, girl, moe face, baby face, big round eyes, man, male, beard, old woman, elderly, wrinkled face, angry expression, frowning, green background, mint background, blue background, white background, colored background, gradient background, school uniform, dress shirt, necktie, suit, hoodie, text, letters, logo, printed text, label text, english text, korean text, brand logo, scowl, furrowed brow, glaring, sinister, crying, tears, bag, bottle, phone, holding object, hand covering face, hand covering eyes",
+      "caption": "근데… 요즘 왜 이렇게 머리가 지끈하고 속이 메스껍지?"
+    },
+    {
+      "character": "oh_pharmacist",
+      "speaker": "오약사",
+      "mode": "gag",
+      "expression": "(gentle warm smile)1.2, calm kind eyes, relaxed eyebrows",
+      "scene": "standing behind a pharmacy counter, holding a plain medicine paper bag with both hands on the counter",
+      "negative_extra": "young woman, young girl, teenage face, hand near face, touching glasses, pointing finger, floating glasses, no glasses, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, package text, huge glasses, oversized glasses, thick frame glasses, goggles, angry, frowning, furrowed brow, glaring, scowl, kimono, hanbok, japanese clothes, bathrobe, wrap collar, red nose, orange nose, nose ornament, clown nose, opaque lenses, white lenses, blank lenses, reflective lenses, lens glare, sunglasses, sweater, v-neck sweater, knit sweater, cardigan, collarless coat",
+      "caption": "이모님, 세 통 다 비타민A가 들어 있어요. 기름에 녹는 비타민은 몸에 쌓여요. 겹치는 성분, 약사랑 같이 정리해요!"
+    }
+  ]
+}

@@ -28,7 +28,8 @@
     "cha_room": "small korean studio apartment room interior, (wooden desk with a laptop and desk lamp)1.2, single bed with grey blanket, (window with blue evening sky outside)1.2, white walls, (warm desk lamp light)1.1, simple, tidy, calm",
     "myung_living": "korean apartment living room interior, (beige fabric sofa)1.2, (low wooden cabinet)1.1, (a few small supplement bottles on the cabinet)1.1, (window with white curtains, bright daytime)1.2, potted plant, warm wooden floor, cream walls, tidy, calm",
     "office": "korean company office interior, (rows of office desks with computer monitors)1.2, low gray cubicle partitions, (large window with white blinds)1.2, potted plant, white walls, fluorescent ceiling light, daytime, tidy, calm",
-    "pharmacy": "korean pharmacy interior, (white pharmacy display shelves)1.3, (rows of small colorful medicine boxes)1.3, pill boxes, medicine packages, bright clean store, soft daylight, tidy, calm"
+    "pharmacy": "korean pharmacy interior, (white pharmacy display shelves)1.3, (rows of small colorful medicine boxes)1.3, pill boxes, medicine packages, bright clean store, soft daylight, tidy, calm",
+    "han_kitchen": "korean apartment kitchen and dining area interior, (small wooden dining table)1.2, (wall calendar)1.1, (a few white medicine pouches on the table)1.1, (sage green kitchen cabinets)1.2, beige walls, window with daylight, simple, tidy, calm"
   },
   "background_compose": {
     "key_tolerance": 14,

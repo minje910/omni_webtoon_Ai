@@ -118,12 +118,13 @@ def build_jobs(cfg: dict, ep: dict, out_dir: Path, stem: str, seed: int,
         jobs.append({
             "prompt": prompt,
             "negative": negative,
-            "seed": seed,                       # 세트 공통 시드
+            # 세트 공통 시드. 단독 인물 컷(4컷 오약사 등)은 seed_offset 으로 확정 시드를 따로 맞춘다
+            "seed": seed + panel.get("seed_offset", 0),
             "desaturate": (mode == "fact"),     # 팩트 컷은 톤 다운(바이블 §4)
             "out_path": str(out_dir / f"{stem}_{i}.png"),
             "meta": {
                 "model": cfg["model"]["filename"], "prompt": prompt,
-                "negative_prompt": negative, "seed": seed,
+                "negative_prompt": negative, "seed": seed + panel.get("seed_offset", 0),
                 "steps": s["steps"], "cfg": s["cfg"],
                 "size": f"{s['width']}x{s['height']}", "sampler": "euler_a",
                 "episode": ep.get("id", ""), "panel": i, "mode": mode,
@@ -256,7 +257,8 @@ def main() -> None:
     ap.add_argument("--user", default="demo-kang")
     ap.add_argument("--date", default=None, help="캐시 날짜(YYYY-MM-DD). 기본=오늘")
     ap.add_argument("--app-root", default=str(DEFAULT_APP_ROOT))
-    ap.add_argument("--seed", type=int, default=1000, help="세트 0 의 시드")
+    ap.add_argument("--seed", type=int, default=None,
+                    help="세트 0 의 시드. 생략 시 에피소드의 \"seed\"(확정 때 쓴 추천 시드), 그것도 없으면 1000")
     ap.add_argument("--variants", type=int, default=1,
                     help="시드가 다른 세트를 N개 생성(눈으로 고르기용)")
     ap.add_argument("--seed-step", type=int, default=1000, help="세트 간 시드 간격")
@@ -305,7 +307,7 @@ def main() -> None:
     all_jobs = []
     s0 = args.start_variant
     for v in range(s0, s0 + args.variants):
-        seed = args.seed + (v - s0) * args.seed_step
+        seed = (args.seed if args.seed is not None else ep.get("seed", 1000)) + (v - s0) * args.seed_step
         jobs = build_jobs(cfg, ep, out_dir, f"{day}_v{v}", seed, layout, args.strength)
         if only:
             jobs = [j for j in jobs if j["meta"]["panel"] in only]

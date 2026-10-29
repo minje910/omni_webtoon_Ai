@@ -53,7 +53,9 @@
       "expression": "(gentle warm smile)1.2, calm kind eyes, relaxed eyebrows",
       "scene": "standing behind a pharmacy counter, holding a plain medicine paper bag with both hands on the counter",
       "negative_extra": "young woman, young girl, teenage face, hand near face, touching glasses, pointing finger, floating glasses, no glasses, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, package text, huge glasses, oversized glasses, thick frame glasses, goggles, angry, frowning, furrowed brow, glaring, scowl, kimono, hanbok, japanese clothes, bathrobe, wrap collar, red nose, orange nose, nose ornament, clown nose, opaque lenses, white lenses, blank lenses, reflective lenses, lens glare, sunglasses, sweater, v-neck sweater, knit sweater, cardigan, collarless coat",
-      "caption": "부장님, 아직 당뇨 아니라는 게 아니라 '지금이 마지막 기회'라는 뜻이에요. 믹스커피부터 한 봉만!"
+      "caption": "부장님, 아직 당뇨 아니라는 게 아니라 '지금이 마지막 기회'라는 뜻이에요. 믹스커피부터 한 봉만!",
+      "seed_offset": 1000
     }
-  ]
+  ],
+  "seed": 2000
 }

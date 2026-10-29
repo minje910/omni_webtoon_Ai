@@ -52,7 +52,9 @@
       "expression": "(gentle warm smile)1.2, calm kind eyes, relaxed eyebrows",
       "scene": "standing behind a pharmacy counter, holding a plain medicine paper bag with both hands on the counter",
       "negative_extra": "young woman, young girl, teenage face, hand near face, touching glasses, pointing finger, floating glasses, no glasses, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, package text, huge glasses, oversized glasses, thick frame glasses, goggles, angry, frowning, furrowed brow, glaring, scowl, kimono, hanbok, japanese clothes, bathrobe, wrap collar, red nose, orange nose, nose ornament, clown nose, opaque lenses, white lenses, blank lenses, reflective lenses, lens glare, sunglasses, sweater, v-neck sweater, knit sweater, cardigan, collarless coat",
-      "caption": "여울 씨, 돌보는 사람이 먼저 지치면 안 돼요. 하루 10분, 여울 씨만을 위한 시간부터 챙겨요!"
+      "caption": "여울 씨, 돌보는 사람이 먼저 지치면 안 돼요. 하루 10분, 여울 씨만을 위한 시간부터 챙겨요!",
+      "seed_offset": 2000
     }
-  ]
+  ],
+  "seed": 1000
 }

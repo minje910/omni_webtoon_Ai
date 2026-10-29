@@ -37,8 +37,13 @@ def selected_background(location: str) -> Path:
     return p
 
 
-def cutout_mask(panel: Image.Image, tol: int) -> np.ndarray:
-    """인물(+앞 세트)=255, 벽=0 인 마스크. 테두리 중 벽 색과 가까운 점들에서 플러드필."""
+def cutout_mask(panel: Image.Image, tol: int, hole_diff: int = 2, hole_area: int = 1500) -> np.ndarray:
+    """인물(+앞 세트)=255, 벽=0 인 마스크. 테두리 중 벽 색과 가까운 점들에서 플러드필.
+
+    팔로 머리를 감싼 고리 안쪽처럼 테두리와 막힌 벽은 필이 못 닿는다(10-29 뒷머리 긁기 실측).
+    그런 덩어리 중 평균색이 벽과 hole_diff 이내이고 hole_area 픽셀 이상인 것만 벽으로 지운다.
+    피부(특히 팩트 컷 저채도 얼굴)는 벽과 4 이상 차이 나서 걸리지 않는다(확정 4편 실측).
+    """
     rgb = np.array(panel.convert("RGB"))
     h, w = rgb.shape[:2]
     wall = np.median(rgb[: h // 10].reshape(-1, 3), axis=0)     # 상단 10% = 벽 색
@@ -52,7 +57,14 @@ def cutout_mask(panel: Image.Image, tol: int) -> np.ndarray:
             continue                                              # 이미 채움 / 벽 아님(카운터 등)
         cv2.floodFill(img, ff, (x, y), (0, 0, 0), (tol,) * 3, (tol,) * 3,
                       4 | cv2.FLOODFILL_FIXED_RANGE | cv2.FLOODFILL_MASK_ONLY | (255 << 8))
-    return np.where(ff[1:-1, 1:-1] > 0, 0, 255).astype(np.uint8)
+    mask = np.where(ff[1:-1, 1:-1] > 0, 0, 255).astype(np.uint8)
+    near = (np.abs(rgb.astype(int) - wall).max(axis=2) <= tol) & (mask > 0)
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(near.astype(np.uint8), connectivity=4)
+    for i in range(1, n):
+        if stats[i, cv2.CC_STAT_AREA] >= hole_area and \
+                np.abs(rgb[lab == i].mean(axis=0) - wall).max() <= hole_diff:
+            mask[lab == i] = 0
+    return mask
 
 
 def soften(bg: Image.Image, c: dict) -> Image.Image:
@@ -69,7 +81,8 @@ def compose(panel_path: Path, bg_path: Path, c: dict, desaturate: bool = False) 
     bg = soften(Image.open(bg_path).convert("RGB").resize(panel.size, Image.LANCZOS), c)
     if desaturate:
         bg = ImageEnhance.Brightness(ImageEnhance.Color(bg).enhance(0.35)).enhance(0.92)
-    mask = Image.fromarray(cutout_mask(panel, c.get("key_tolerance", 14)))
+    mask = Image.fromarray(cutout_mask(panel, c.get("key_tolerance", 14),
+                                       c.get("hole_max_diff", 2), c.get("hole_min_area", 1500)))
     if c.get("edge_feather"):
         mask = mask.filter(ImageFilter.GaussianBlur(c["edge_feather"]))
     return Image.composite(panel, bg, mask)

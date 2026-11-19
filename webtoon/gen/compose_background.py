@@ -42,7 +42,7 @@ def cutout_mask(panel: Image.Image, tol: int, hole_diff: int = 2, hole_area: int
 
     팔로 머리를 감싼 고리 안쪽처럼 테두리와 막힌 벽은 필이 못 닿는다(10-29 뒷머리 긁기 실측).
     그런 덩어리 중 평균색이 벽과 hole_diff 이내이고 hole_area 픽셀 이상인 것만 벽으로 지운다.
-    피부(특히 팩트 컷 저채도 얼굴)는 벽과 4 이상 차이 나서 걸리지 않는다(확정 4편 실측).
+    피부는 보통 벽과 4 이상 차이 나지만, 팩트 컷 회색 머리 인물은 1~2 라서 compose() 가 팩트 컷엔 이 단계를 끈다.
     """
     rgb = np.array(panel.convert("RGB"))
     h, w = rgb.shape[:2]
@@ -81,8 +81,11 @@ def compose(panel_path: Path, bg_path: Path, c: dict, desaturate: bool = False) 
     bg = soften(Image.open(bg_path).convert("RGB").resize(panel.size, Image.LANCZOS), c)
     if desaturate:
         bg = ImageEnhance.Brightness(ImageEnhance.Color(bg).enhance(0.35)).enhance(0.92)
+    # 팩트 컷은 인물도 채도 0.35배라 회색 얼굴·손이 회색 벽과 색차 1~2 → 막힌 벽 제거가 얼굴을 지운다
+    # (11-12 말년 여사 3컷: 얼굴 색차 1.3, 손 1.6 실측). 팩트 컷에선 막힌 벽 제거를 끈다.
+    hole_area = 10 ** 9 if desaturate else c.get("hole_min_area", 1500)
     mask = Image.fromarray(cutout_mask(panel, c.get("key_tolerance", 14),
-                                       c.get("hole_max_diff", 2), c.get("hole_min_area", 1500)))
+                                       c.get("hole_max_diff", 2), hole_area))
     if c.get("edge_feather"):
         mask = mask.filter(ImageFilter.GaussianBlur(c["edge_feather"]))
     return Image.composite(panel, bg, mask)

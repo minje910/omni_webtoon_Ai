@@ -9,10 +9,16 @@
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
-import torch
+# 모델은 로컬 캐시(~/.cache/huggingface/hub)에서만 읽는다 — 허깅페이스 서버 접속·토큰 불필요.
+# huggingface_hub 가 import 시점에 읽으므로 diffusers import 보다 먼저 둔다.
+# 캐시에 없는 새 모델을 처음 받을 때만: $env:HF_HUB_OFFLINE='0'
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+
+import torch  # noqa: E402
 from diffusers import EulerAncestralDiscreteScheduler, StableDiffusionXLPipeline
 from huggingface_hub import hf_hub_download
 from PIL import PngImagePlugin

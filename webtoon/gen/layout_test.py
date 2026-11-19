@@ -25,11 +25,15 @@
 import argparse
 import json
 import math
+import os
 import sys
 import time
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+# 로컬 캐시 전용(generate.py 와 같은 규칙). 단독 실행 시 diffusers 보다 generate 가 늦게 import 되므로 여기도 둔다.
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+
+from PIL import Image, ImageDraw  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "webtoon" / "prompts" / "style.json"
@@ -85,7 +89,8 @@ def draw_pose(layout: dict) -> Image.Image:
 BLOCK_COLORS = {"bg": (232, 216, 196), "skin": (246, 222, 202), "hair": (25, 25, 30),
                 "shirt": (238, 238, 240), "tie": (196, 40, 50), "cup": (150, 110, 80),
                 "cookie": (110, 70, 45), "paper": (250, 250, 248), "bag": (205, 180, 140),
-                "counter": (214, 186, 150), "can": (40, 110, 210), "phone": (40, 40, 46)}
+                "counter": (214, 186, 150), "can": (40, 110, 210), "phone": (40, 40, 46),
+                "heatpack": (218, 190, 150), "remote": (242, 242, 238)}
 
 # 캐릭터별 덩어리 색 — style.json 외모 태그와 맞춘다(색이 어긋나면 img2img 가 그 색을 따라간다).
 # tie=None 이면 넥타이 대신 깃 안쪽 inner 색(블라우스 등)을 V 로 보인다.
@@ -102,6 +107,9 @@ BLOCK_STYLES = {
     # 세이지 니트 가디건 + 베이지 블라우스(깃 V 안쪽), 짙은 갈색 낮은 포니테일
     "han_caregiver": {"hair": (60, 40, 32), "shirt": (150, 170, 135), "tie": None,
                       "inner": (236, 222, 198)},
+    # 팥죽색 꽃무늬 가디건 + 크림 블라우스(깃 V 안쪽), 짧은 회색 파마머리
+    "malnyeon_grandma": {"hair": (178, 176, 174), "shirt": (150, 82, 78), "tie": None,
+                         "inner": (238, 228, 210)},
 }
 
 
@@ -199,8 +207,8 @@ def draw_blocking(layout: dict) -> Image.Image:
                 if prop["kind"] == "cookie":
                     r = pw * 0.8          # 작으면 모델이 무시한다(실측: 0.45 → 쿠키 사라짐)
                     d.ellipse([x - r, y - r * 1.9, x + r, y + r * 0.1], fill=color)
-                elif prop["kind"] in ("can", "phone"):   # 세로로 긴 소품(캔·휴대폰)
-                    w2, h2 = (pw * 0.32, pw * 1.5) if prop["kind"] == "can" else (pw * 0.3, pw * 1.05)
+                elif prop["kind"] in ("can", "phone", "remote"):   # 세로로 긴 소품(캔·휴대폰·리모컨)
+                    w2, h2 = {"can": (pw * 0.32, pw * 1.5), "remote": (pw * 0.34, pw * 1.45)}.get(prop["kind"], (pw * 0.3, pw * 1.05))
                     d.rectangle([x - w2, y - h2, x + w2, y + pw * 0.1], fill=color)
                     r = arm * 0.5                         # 손은 소품 앞(쥐고 있는 모양)
                     d.ellipse([x - r, y - r, x + r, y + r], fill=st["skin"])

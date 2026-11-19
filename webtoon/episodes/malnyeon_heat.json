@@ -1,0 +1,61 @@
+{
+  "id": "malnyeon_heat",
+  "topic": "온열 및 냉찜질",
+  "title": "말년 여사의 \"뜨끈~해야 낫지!\"",
+  "lead": "malnyeon_grandma",
+  "knowledge": "40~50℃ 정도의 '따뜻한' 열도 피부에 오래 닿으면 저온화상이 생깁니다. 나이가 들면 피부 감각이 둔해져 뜨거운 줄 모르고 깊게 데기 쉽고, 처음엔 붉은 자국 정도라 그냥 넘기기 쉽습니다.",
+  "fear_text": "저온화상은 겉보기보다 깊어 물집·피부 괴사로 번질 수 있고, 어르신은 회복이 느려 감염 위험까지 커집니다. 붉은 자국이 며칠이 지나도 없어지지 않으면 꼭 진료를 받으세요.",
+  "action_plan": [
+    "찜질은 한 번에 20분 이내, 수건 한 겹으로 감싸서",
+    "전기장판은 낮은 온도로, 잠들 땐 타이머를 쓰거나 끄기",
+    "갑자기 삐끗해서 부었을 땐 처음 48시간은 냉찜질",
+    "부모님 다리·허리에 새로 생긴 붉은 자국이 없는지 살펴보기"
+  ],
+  "params": {
+    "panels": 4,
+    "fear_level": 3,
+    "quality": "standard"
+  },
+  "_consistency_note": "다른 확정 에피소드와 같은 원칙: 1~3컷은 같은 시드·프레이밍·배경색으로 두고 표정·소품만 바꾼다. 4컷 오약사는 seed 3000 확정 레시피(han_burnout 4컷)를 그대로 쓴다. 2컷 사정(난방비 아끼기)은 '어리석어 벌받는 구조 금지' 규칙에 맞춘 것.",
+  "framing": "upper body shot, facing viewer, centered, (plain beige background)1.4, (light beige background)1.3, simple background",
+  "panels": [
+    {
+      "character": "malnyeon_grandma",
+      "speaker": "말년 여사",
+      "mode": "gag",
+      "expression": "happy proud smile, (eyes open)1.3, visible pupils, looking at viewer, eyebrows raised, mouth open smile, (crow's feet wrinkles)1.2, (smile lines)1.2",
+      "scene": "(hugging a small square beige heat pack cushion against her chest with both hands)1.3, (small quilted cushion)1.2, (plain solid color fabric)1.2, cushion clearly visible in front of the chest",
+      "negative_extra": "handbag, bag, purse, shoulder bag, strap, smooth young skin, orange fruit, orange slice, citrus, fruit print, printed pattern, crossed collar, wrap collar, young woman, young girl, teenage face, child, girl, moe face, baby face, big round eyes, middle-aged woman, black hair, brown hair, dark hair, long hair, ponytail, straight hair, man, male, beard, glasses, angry expression, frowning, tan, dark skin, green background, mint background, blue background, white background, colored background, gradient background, apron, hanbok, kimono, text, letters, logo, printed text, label text, english text, korean text, brand logo, cup, phone, bottle, hand covering mouth, object covering face, closed eyes, eyes closed, squinting",
+      "caption": "무릎 시릴 땐 뜨끈~한 팥찜질이 최고여!"
+    },
+    {
+      "character": "malnyeon_grandma",
+      "speaker": "말년 여사",
+      "mode": "gag",
+      "expression": "confident cheeky grin, (eyes open)1.3, visible pupils, looking at viewer, eyebrows raised, mouth open smile",
+      "scene": "holding a small (white remote controller)1.3 in one hand near the chest, thumb on the button, remote clearly visible",
+      "negative_extra": "young woman, young girl, teenage face, child, girl, moe face, baby face, big round eyes, middle-aged woman, black hair, brown hair, dark hair, long hair, ponytail, straight hair, man, male, beard, glasses, angry expression, frowning, tan, dark skin, green background, mint background, blue background, white background, colored background, gradient background, apron, hanbok, kimono, text, letters, logo, printed text, label text, english text, korean text, brand logo, cup, smartphone, black phone, bottle, two remotes, hand covering mouth, object covering face, closed eyes, eyes closed, squinting",
+      "caption": "보일러 기름값 아까워~ 전기장판 젤 세게 틀고 자면 되지!"
+    },
+    {
+      "character": "malnyeon_grandma",
+      "speaker": "말년 여사",
+      "mode": "fact",
+      "expression": "worried face, (inner eyebrows raised)1.2, slightly tense eyelids, (lips slightly pressed)1.2, (mouth closed)1.2, (eyes open)1.3, visible pupils, looking at viewer, (no smile)1.3",
+      "scene": "(one hand resting on her own chest)1.3, other arm down, empty hands",
+      "negative_extra": "young woman, young girl, teenage face, child, girl, moe face, baby face, big round eyes, middle-aged woman, black hair, brown hair, dark hair, long hair, ponytail, straight hair, man, male, beard, glasses, smile, smiling, smirk, lipstick, red lips, pink lips, crying, tears, angry expression, tan, dark skin, green background, mint background, blue background, white background, colored background, gradient background, apron, hanbok, kimono, text, letters, logo, printed text, english text, korean text, cup, phone, remote, bottle, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "근디… 다리에 웬 벌건 자국이 생겼네. 뜨겁지도 않았는디."
+    },
+    {
+      "character": "oh_pharmacist",
+      "speaker": "오약사",
+      "mode": "gag",
+      "expression": "(gentle warm smile)1.2, calm kind eyes, relaxed eyebrows",
+      "scene": "standing behind a pharmacy counter, holding a plain medicine paper bag with both hands on the counter",
+      "negative_extra": "young woman, young girl, teenage face, hand near face, touching glasses, pointing finger, floating glasses, no glasses, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, package text, huge glasses, oversized glasses, thick frame glasses, goggles, angry, frowning, furrowed brow, glaring, scowl, kimono, hanbok, japanese clothes, bathrobe, wrap collar, red nose, orange nose, nose ornament, clown nose, opaque lenses, white lenses, blank lenses, reflective lenses, lens glare, sunglasses, sweater, v-neck sweater, knit sweater, cardigan, collarless coat",
+      "caption": "여사님, 안 뜨거워도 데요! 찜질은 20분, 장판은 낮게, 주무실 땐 꺼 두세요~",
+      "seed_offset": 2000
+    }
+  ],
+  "seed": 1000
+}

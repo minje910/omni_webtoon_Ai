@@ -9,3 +9,6 @@ webtoon/out/
 webtoon/dataset/
 __pycache__/
 webtoon/models/
+
+# 웹툰 생성 전용 파이썬 환경(CUDA torch)
+.venv/

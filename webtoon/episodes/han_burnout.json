@@ -26,7 +26,8 @@
       "expression": "proud satisfied smile, (eyes open)1.3, visible pupils, looking at viewer, eyebrows raised, mouth open smile",
       "scene": "holding a (black smartphone)1.3 with one hand near the chest, looking at the phone screen, phone clearly visible",
       "negative_extra": "black hair, short hair, long hair, loose hair, blonde hair, grey hair, white hair, curly hair, young girl, teenage face, child, girl, moe face, baby face, big round eyes, man, male, beard, old woman, elderly, wrinkled face, angry expression, frowning, dark circles, eye bags, tan, dark skin, green background, mint background, blue background, white background, colored background, gradient background, school uniform, necktie, suit jacket, hoodie, visor, headband, text, letters, logo, printed text, label text, english text, korean text, brand logo, bag, bottle, cup, can, two phones, multiple phones, hand covering mouth, object covering face, closed eyes, ^_^, smiling eyes, eyes closed, squinting",
-      "caption": "엄마 병원 10시, 애 학원 4시, 회의는 3시! 일정 완벽~"
+      "caption": "엄마 병원 10시, 애 학원 4시, 회의는 3시! 일정 완벽~",
+      "bubble": "shout"
     },
     {
       "character": "han_caregiver",
@@ -35,7 +36,8 @@
       "expression": "cheerful determined smile, bright eyes, eyebrows raised, mouth open",
       "scene": "holding a (paper coffee cup)1.3 with one hand at chest level, cup clearly visible",
       "negative_extra": "black hair, short hair, long hair, loose hair, blonde hair, grey hair, white hair, curly hair, young girl, teenage face, child, girl, moe face, baby face, big round eyes, man, male, beard, old woman, elderly, wrinkled face, angry expression, frowning, dark circles, eye bags, tan, dark skin, green background, mint background, blue background, white background, colored background, gradient background, school uniform, necktie, suit jacket, hoodie, visor, headband, text, letters, logo, printed text, label text, english text, korean text, brand logo, bag, bottle, phone, can, two cups, drinking, cup at mouth, hand covering mouth, object covering face",
-      "caption": "밥은 커피로 때우면 되지 뭐. 나야 아직 쌩쌩하니까~"
+      "caption": "밥은 커피로 때우면 되지 뭐. 나야 아직 쌩쌩하니까~",
+      "bubble": "speech"
     },
     {
       "character": "han_caregiver",
@@ -43,7 +45,8 @@
       "mode": "fact",
       "expression": "exhausted tired face, sad droopy eyebrows, glistening eyes, lips pressed, no smile",
       "scene": "(one hand resting on her own chest)1.3, other arm down, empty hands, weary posture",
-      "caption": "근데… 요즘 자도 자도 피곤하고, 별일 아닌데 눈물이 나."
+      "caption": "근데… 요즘 자도 자도 피곤하고, 별일 아닌데 눈물이 나.",
+      "bubble": "thought"
     },
     {
       "character": "oh_pharmacist",
@@ -53,7 +56,8 @@
       "scene": "standing behind a pharmacy counter, holding a plain medicine paper bag with both hands on the counter",
       "negative_extra": "young woman, young girl, teenage face, hand near face, touching glasses, pointing finger, floating glasses, no glasses, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, package text, huge glasses, oversized glasses, thick frame glasses, goggles, angry, frowning, furrowed brow, glaring, scowl, kimono, hanbok, japanese clothes, bathrobe, wrap collar, red nose, orange nose, nose ornament, clown nose, opaque lenses, white lenses, blank lenses, reflective lenses, lens glare, sunglasses, sweater, v-neck sweater, knit sweater, cardigan, collarless coat",
       "caption": "여울 씨, 돌보는 사람이 먼저 지치면 안 돼요. 하루 10분, 여울 씨만을 위한 시간부터 챙겨요!",
-      "seed_offset": 2000
+      "seed_offset": 2000,
+      "bubble": "speech"
     }
   ],
   "seed": 1000

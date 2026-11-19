@@ -26,7 +26,8 @@
       "expression": "confident cocky grin, eyebrows raised, mouth open smile",
       "scene": "holding one (tall blue energy drink can)1.3 with one hand, showing it to viewer",
       "negative_extra": "brown hair, light brown hair, grey hair, blonde hair, long hair, hood up, hat, beanie, old man, middle-aged man, wrinkles, beard, stubble, gaunt face, thin face, angry expression, frowning, green background, mint background, blue background, white background, colored background, gradient background, child, boy, shota, young face, boyish face, school student, schoolboy, school uniform, big round eyes, moe face, baby face, chubby cheeks, necktie, dress shirt, suit, jacket, hoodie strings blob, text, letters, logo, printed text, label text, english text, korean text, brand logo, two cans, multiple cans, coffee cup, duplicate object, holding two objects",
-      "caption": "자소서 마감 D-1! 에너지드링크 세 캔이면 밤샘 거뜬하지~ 젊으니까!"
+      "caption": "자소서 마감 D-1! 에너지드링크 세 캔이면 밤샘 거뜬하지~ 젊으니까!",
+      "bubble": "shout"
     },
     {
       "character": "cha_youth",
@@ -35,7 +36,8 @@
       "expression": "relaxed lazy smile, happy eyes, mouth visible",
       "scene": "holding a (black smartphone)1.3 with one hand near the chest, phone clearly visible",
       "negative_extra": "brown hair, light brown hair, grey hair, blonde hair, long hair, hood up, hat, beanie, old man, middle-aged man, wrinkles, beard, stubble, gaunt face, thin face, angry expression, frowning, green background, mint background, blue background, white background, colored background, gradient background, child, boy, shota, young face, boyish face, school student, schoolboy, school uniform, big round eyes, moe face, baby face, chubby cheeks, necktie, dress shirt, suit, jacket, hoodie strings blob, text, letters, logo, printed text, label text, english text, korean text, brand logo, can, cup, drink, two phones, multiple phones, hand covering mouth, object covering face",
-      "caption": "새벽 4시… 누우면 바로 잘 거니까 쇼츠 딱 하나만 더~"
+      "caption": "새벽 4시… 누우면 바로 잘 거니까 쇼츠 딱 하나만 더~",
+      "bubble": "whisper"
     },
     {
       "character": "cha_youth",
@@ -44,7 +46,8 @@
       "expression": "worried face, lowered eyebrows, slightly open mouth, no smile, tired young man, (adult face)1.3",
       "scene": "(pressing one hand flat on his own chest)1.3, other arm down, empty hands",
       "negative_extra": "brown hair, light brown hair, grey hair, blonde hair, long hair, hood up, hat, beanie, old man, middle-aged man, wrinkles, beard, stubble, gaunt face, thin face, angry expression, frowning, green background, mint background, blue background, white background, colored background, gradient background, child, boy, shota, young face, boyish face, school student, schoolboy, school uniform, big round eyes, moe face, baby face, chubby cheeks, necktie, dress shirt, suit, jacket, hoodie strings blob, text, letters, logo, printed text, label text, english text, korean text, brand logo, scowl, furrowed brow, glaring, sinister, can, cup, phone, holding object",
-      "caption": "…심장이 왜 이렇게 쿵쿵대지. 눈은 감기는데 잠이 안 와."
+      "caption": "…심장이 왜 이렇게 쿵쿵대지. 눈은 감기는데 잠이 안 와.",
+      "bubble": "thought"
     },
     {
       "character": "oh_pharmacist",
@@ -54,7 +57,8 @@
       "scene": "standing behind a pharmacy counter, holding a plain medicine paper bag with both hands on the counter",
       "negative_extra": "young woman, young girl, teenage face, hand near face, touching glasses, pointing finger, floating glasses, no glasses, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, package text, huge glasses, oversized glasses, thick frame glasses, goggles, angry, frowning, furrowed brow, glaring, scowl, kimono, hanbok, japanese clothes, bathrobe, wrap collar, red nose, orange nose, nose ornament, clown nose, opaque lenses, white lenses, blank lenses, reflective lenses, lens glare, sunglasses, sweater, v-neck sweater, knit sweater, cardigan, collarless coat",
       "caption": "지원 씨, 카페인은 절반 빠지는 데만 5시간이에요. 오후 2시 이후엔 끊기! 잠은 버티는 게 아니라 충전이에요.",
-      "seed_offset": 1000
+      "seed_offset": 1000,
+      "bubble": "speech"
     }
   ],
   "seed": 2000

@@ -91,7 +91,7 @@ def panel_prompt(cfg: dict, ep: dict, panel: dict) -> str:
     """
     detail = ", ".join(x for x in (panel.get("expression", ""),
                                    panel.get("scene", ""),
-                                   ep.get("framing", "")) if x)
+                                   panel.get("framing") or ep.get("framing", "")) if x)
     return generate.build_prompt(
         cfg, panel["character"], detail, panel.get("rating", "general"),
         style="omnibus", mode=panel.get("mode", "gag"),
@@ -190,7 +190,10 @@ def build_cache(ep: dict, image_paths: list) -> dict:
     panels = []
     for i, panel in enumerate(ep["panels"]):
         path = image_paths[i] if i < len(image_paths) else None
-        panels.append({"caption": panel["caption"], "image_path": path})
+        entry = {"caption": panel["caption"], "image_path": path}
+        if panel.get("bubble"):   # 말풍선 종류(앱 bubble.py) — 없으면 앱이 일반 대사로 그린다
+            entry["bubble"] = panel["bubble"]
+        panels.append(entry)
     return {
         "topic": ep["topic"],
         "knowledge": ep["knowledge"],

@@ -26,7 +26,8 @@
       "expression": "confident proud smile, smiling eyes, eyebrows raised, mouth open smile",
       "scene": "holding a (paper shopping bag full of supplement bottles)1.3 with both hands in front of chest, showing it to viewer",
       "negative_extra": "black hair, straight hair, long hair, blonde hair, grey hair, white hair, young woman, young girl, teenage face, child, girl, moe face, baby face, big round eyes, man, male, beard, old woman, elderly, wrinkled face, angry expression, frowning, green background, mint background, blue background, white background, colored background, gradient background, school uniform, dress shirt, necktie, suit, hoodie, text, letters, logo, printed text, label text, english text, korean text, brand logo, phone, cup, can, holding two bags",
-      "caption": "유튜브에서 그러는데 눈엔 루테인, 피부엔 비타민A, 면역엔 종합비타민! 좋다는 건 다 챙겨야지~"
+      "caption": "유튜브에서 그러는데 눈엔 루테인, 피부엔 비타민A, 면역엔 종합비타민! 좋다는 건 다 챙겨야지~",
+      "bubble": "shout"
     },
     {
       "character": "myung_aunt",
@@ -35,7 +36,8 @@
       "expression": "excited happy face, bright smile, mouth open, eyebrows raised",
       "scene": "holding a (black smartphone)1.3 with one hand near the chest, phone clearly visible",
       "negative_extra": "black hair, straight hair, long hair, blonde hair, grey hair, white hair, young woman, young girl, teenage face, child, girl, moe face, baby face, big round eyes, man, male, beard, old woman, elderly, wrinkled face, angry expression, frowning, green background, mint background, blue background, white background, colored background, gradient background, school uniform, dress shirt, necktie, suit, hoodie, text, letters, logo, printed text, label text, english text, korean text, brand logo, bag, bottle, cup, can, two phones, multiple phones, hand covering mouth, object covering face",
-      "caption": "단톡방 언니가 이것도 좋대! 우리 식구 것까지 하나 더 주문~"
+      "caption": "단톡방 언니가 이것도 좋대! 우리 식구 것까지 하나 더 주문~",
+      "bubble": "shout"
     },
     {
       "character": "myung_aunt",
@@ -44,7 +46,8 @@
       "expression": "worried face, troubled eyebrows, slightly open mouth, no smile, uneasy",
       "scene": "(fingertips touching her own temple)1.3, headache, other arm down, empty hands",
       "negative_extra": "black hair, straight hair, long hair, blonde hair, grey hair, white hair, young woman, young girl, teenage face, child, girl, moe face, baby face, big round eyes, man, male, beard, old woman, elderly, wrinkled face, angry expression, frowning, green background, mint background, blue background, white background, colored background, gradient background, school uniform, dress shirt, necktie, suit, hoodie, text, letters, logo, printed text, label text, english text, korean text, brand logo, scowl, furrowed brow, glaring, sinister, crying, tears, bag, bottle, phone, holding object, hand covering face, hand covering eyes",
-      "caption": "근데… 요즘 왜 이렇게 머리가 지끈하고 속이 메스껍지?"
+      "caption": "근데… 요즘 왜 이렇게 머리가 지끈하고 속이 메스껍지?",
+      "bubble": "thought"
     },
     {
       "character": "oh_pharmacist",
@@ -54,7 +57,8 @@
       "scene": "standing behind a pharmacy counter, holding a plain medicine paper bag with both hands on the counter",
       "negative_extra": "young woman, young girl, teenage face, hand near face, touching glasses, pointing finger, floating glasses, no glasses, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, package text, huge glasses, oversized glasses, thick frame glasses, goggles, angry, frowning, furrowed brow, glaring, scowl, kimono, hanbok, japanese clothes, bathrobe, wrap collar, red nose, orange nose, nose ornament, clown nose, opaque lenses, white lenses, blank lenses, reflective lenses, lens glare, sunglasses, sweater, v-neck sweater, knit sweater, cardigan, collarless coat",
       "caption": "이모님, 세 통 다 비타민A가 들어 있어요. 기름에 녹는 비타민은 몸에 쌓여요. 겹치는 성분, 약사랑 같이 정리해요!",
-      "seed_offset": 1000
+      "seed_offset": 1000,
+      "bubble": "speech"
     }
   ],
   "seed": 2000

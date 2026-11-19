@@ -26,7 +26,8 @@
       "expression": "happy proud smile, (eyes open)1.3, visible pupils, looking at viewer, eyebrows raised, mouth open smile, (crow's feet wrinkles)1.2, (smile lines)1.2",
       "scene": "(hugging a small square beige heat pack cushion against her chest with both hands)1.3, (small quilted cushion)1.2, (plain solid color fabric)1.2, cushion clearly visible in front of the chest",
       "negative_extra": "handbag, bag, purse, shoulder bag, strap, smooth young skin, orange fruit, orange slice, citrus, fruit print, printed pattern, crossed collar, wrap collar, young woman, young girl, teenage face, child, girl, moe face, baby face, big round eyes, middle-aged woman, black hair, brown hair, dark hair, long hair, ponytail, straight hair, man, male, beard, glasses, angry expression, frowning, tan, dark skin, green background, mint background, blue background, white background, colored background, gradient background, apron, hanbok, kimono, text, letters, logo, printed text, label text, english text, korean text, brand logo, cup, phone, bottle, hand covering mouth, object covering face, closed eyes, eyes closed, squinting",
-      "caption": "무릎 시릴 땐 뜨끈~한 팥찜질이 최고여!"
+      "caption": "무릎 시릴 땐 뜨끈~한 팥찜질이 최고여!",
+      "bubble": "shout"
     },
     {
       "character": "malnyeon_grandma",
@@ -35,7 +36,8 @@
       "expression": "confident cheeky grin, (eyes open)1.3, visible pupils, looking at viewer, eyebrows raised, mouth open smile",
       "scene": "holding a small (white remote controller)1.3 in one hand near the chest, thumb on the button, remote clearly visible",
       "negative_extra": "young woman, young girl, teenage face, child, girl, moe face, baby face, big round eyes, middle-aged woman, black hair, brown hair, dark hair, long hair, ponytail, straight hair, man, male, beard, glasses, angry expression, frowning, tan, dark skin, green background, mint background, blue background, white background, colored background, gradient background, apron, hanbok, kimono, text, letters, logo, printed text, label text, english text, korean text, brand logo, cup, smartphone, black phone, bottle, two remotes, hand covering mouth, object covering face, closed eyes, eyes closed, squinting",
-      "caption": "보일러 기름값 아까워~ 전기장판 젤 세게 틀고 자면 되지!"
+      "caption": "보일러 기름값 아까워~ 전기장판 젤 세게 틀고 자면 되지!",
+      "bubble": "speech"
     },
     {
       "character": "malnyeon_grandma",
@@ -44,7 +46,8 @@
       "expression": "worried face, (inner eyebrows raised)1.2, slightly tense eyelids, (lips slightly pressed)1.2, (mouth closed)1.2, (eyes open)1.3, visible pupils, looking at viewer, (no smile)1.3",
       "scene": "(one hand resting on her own chest)1.3, other arm down, empty hands",
       "negative_extra": "young woman, young girl, teenage face, child, girl, moe face, baby face, big round eyes, middle-aged woman, black hair, brown hair, dark hair, long hair, ponytail, straight hair, man, male, beard, glasses, smile, smiling, smirk, lipstick, red lips, pink lips, crying, tears, angry expression, tan, dark skin, green background, mint background, blue background, white background, colored background, gradient background, apron, hanbok, kimono, text, letters, logo, printed text, english text, korean text, cup, phone, remote, bottle, hand covering mouth, object covering face, closed eyes, eyes closed",
-      "caption": "근디… 다리에 웬 벌건 자국이 생겼네. 뜨겁지도 않았는디."
+      "caption": "근디… 다리에 웬 벌건 자국이 생겼네. 뜨겁지도 않았는디.",
+      "bubble": "thought"
     },
     {
       "character": "oh_pharmacist",
@@ -54,7 +57,8 @@
       "scene": "standing behind a pharmacy counter, holding a plain medicine paper bag with both hands on the counter",
       "negative_extra": "young woman, young girl, teenage face, hand near face, touching glasses, pointing finger, floating glasses, no glasses, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, package text, huge glasses, oversized glasses, thick frame glasses, goggles, angry, frowning, furrowed brow, glaring, scowl, kimono, hanbok, japanese clothes, bathrobe, wrap collar, red nose, orange nose, nose ornament, clown nose, opaque lenses, white lenses, blank lenses, reflective lenses, lens glare, sunglasses, sweater, v-neck sweater, knit sweater, cardigan, collarless coat",
       "caption": "여사님, 안 뜨거워도 데요! 찜질은 20분, 장판은 낮게, 주무실 땐 꺼 두세요~",
-      "seed_offset": 2000
+      "seed_offset": 2000,
+      "bubble": "speech"
     }
   ],
   "seed": 1000

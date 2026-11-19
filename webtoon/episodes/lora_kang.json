@@ -1,0 +1,206 @@
+{
+  "id": "lora_kang",
+  "topic": "LoRA 데이터셋",
+  "title": "kang_manager 데이터셋",
+  "lead": null,
+  "knowledge": "",
+  "fear_text": "",
+  "action_plan": [],
+  "_note": "캐릭터 LoRA 학습용(앱 에피소드 아님). gen/lora_dataset.py spec 으로 생성.",
+  "framing": "upper body shot, facing viewer, centered, (plain beige background)1.4, (light beige background)1.3, simple background",
+  "seed": 2000,
+  "panels": [
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "big cheerful open-mouth grin, happy eyes, (eyes open)1.2, visible pupils",
+      "scene": "holding one paper coffee cup with one hand, (giving a thumbs up with the other hand)1.2",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D01"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "(gentle warm smile)1.2, calm kind eyes, relaxed eyebrows, mouth closed",
+      "scene": "holding one paper coffee cup with one hand, (giving a thumbs up with the other hand)1.2",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D02"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "worried face, (inner eyebrows raised)1.2, slightly tense eyelids, (lips slightly pressed)1.2, (eyes open)1.3, visible pupils, no smile",
+      "scene": "holding one paper coffee cup with one hand, (giving a thumbs up with the other hand)1.2",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D03"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "big cheerful open-mouth grin, happy eyes, (eyes open)1.2, visible pupils",
+      "scene": "holding up one (round chocolate chip cookie)1.3 near the chest, (scratching the back of his head with the other hand)1.2",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D04"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "calm neutral face, relaxed eyebrows, (eyes open)1.3, visible pupils, (mouth closed)1.2, no smile",
+      "scene": "holding up one (round chocolate chip cookie)1.3 near the chest, (scratching the back of his head with the other hand)1.2",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D05"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "mildly surprised face, eyebrows raised, (eyes open wide)1.1, visible pupils, small open mouth",
+      "scene": "holding up one (round chocolate chip cookie)1.3 near the chest, (scratching the back of his head with the other hand)1.2",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D06"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "(gentle warm smile)1.2, calm kind eyes, relaxed eyebrows, mouth closed",
+      "scene": "holding up a sheet of white paper with both hands at chest level",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D07"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "worried face, (inner eyebrows raised)1.2, slightly tense eyelids, (lips slightly pressed)1.2, (eyes open)1.3, visible pupils, no smile",
+      "scene": "holding up a sheet of white paper with both hands at chest level",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D08"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "mildly surprised face, eyebrows raised, (eyes open wide)1.1, visible pupils, small open mouth",
+      "scene": "holding up a sheet of white paper with both hands at chest level",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D09"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "(gentle warm smile)1.2, calm kind eyes, relaxed eyebrows, mouth closed",
+      "scene": "arms relaxed at sides, empty hands",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D10"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "calm neutral face, relaxed eyebrows, (eyes open)1.3, visible pupils, (mouth closed)1.2, no smile",
+      "scene": "arms relaxed at sides, empty hands",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D11"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "worried face, (inner eyebrows raised)1.2, slightly tense eyelids, (lips slightly pressed)1.2, (eyes open)1.3, visible pupils, no smile",
+      "scene": "arms relaxed at sides, empty hands",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D12"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "calm neutral face, relaxed eyebrows, (eyes open)1.3, visible pupils, (mouth closed)1.2, no smile",
+      "scene": "(one hand resting on his own chest)1.3, other arm down, empty hands",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D13"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "worried face, (inner eyebrows raised)1.2, slightly tense eyelids, (lips slightly pressed)1.2, (eyes open)1.3, visible pupils, no smile",
+      "scene": "(one hand resting on his own chest)1.3, other arm down, empty hands",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D14"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "big cheerful open-mouth grin, happy eyes, (eyes open)1.2, visible pupils",
+      "scene": "(one hand resting on his own chest)1.3, other arm down, empty hands",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D15"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "mildly surprised face, eyebrows raised, (eyes open wide)1.1, visible pupils, small open mouth",
+      "scene": "holding a (black smartphone)1.2 in one hand at chest level, looking at viewer",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D16"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "(gentle warm smile)1.2, calm kind eyes, relaxed eyebrows, mouth closed",
+      "scene": "holding a (black smartphone)1.2 in one hand at chest level, looking at viewer",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D17"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "calm neutral face, relaxed eyebrows, (eyes open)1.3, visible pupils, (mouth closed)1.2, no smile",
+      "scene": "holding a (black smartphone)1.2 in one hand at chest level, looking at viewer",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D18"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "(gentle warm smile)1.2, calm kind eyes, relaxed eyebrows, mouth closed",
+      "scene": "arms relaxed, empty hands",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D19",
+      "framing": "bust shot, close-up of upper chest and face, facing viewer, centered, (plain beige background)1.4, (light beige background)1.3, simple background"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "calm neutral face, relaxed eyebrows, (eyes open)1.3, visible pupils, (mouth closed)1.2, no smile",
+      "scene": "arms relaxed, empty hands",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D20",
+      "framing": "bust shot, close-up of upper chest and face, facing viewer, centered, (plain beige background)1.4, (light beige background)1.3, simple background"
+    },
+    {
+      "character": "kang_manager",
+      "speaker": "kang",
+      "mode": "gag",
+      "expression": "worried face, (inner eyebrows raised)1.2, slightly tense eyelids, (lips slightly pressed)1.2, (eyes open)1.3, visible pupils, no smile",
+      "scene": "arms relaxed, empty hands",
+      "negative_extra": "brown hair, light brown hair, grey hair, gaunt face, thin face, angry expression, scowl, green background, mint background, blue background, white background, colored background, gradient background, text, letters, logo, printed text, label text, english text, korean text, child, boy, shota, young face, boyish face, school student, schoolboy, big round eyes, moe face, baby face, chubby cheeks, hand covering mouth, object covering face, closed eyes, eyes closed",
+      "caption": "D21",
+      "framing": "bust shot, close-up of upper chest and face, facing viewer, centered, (plain beige background)1.4, (light beige background)1.3, simple background"
+    }
+  ]
+}

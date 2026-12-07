@@ -145,7 +145,35 @@ def plan(char: str) -> list:
     # 클로즈업 3장(머리 1.3배) — 시드 고정이라도 얼굴이 흔들릴 수 있어 검수에서 걸러낸다
     for ei in (1, 2, 3):
         items.append((c["poses"][-2 if char == "oh" else 3], EXPRESSIONS[ei], True))
+    if char == "oh":
+        items += oh_extra(c)
     return items
+
+
+# 오약사 2차(12-06): 1차 18장 중 8장만 통과 — 통과한 자세(서류·팔 내림·클로즈업)에 남은 표정을 채우고,
+# 손이 얼굴에서 먼 새 자세 2개(약봉투를 가슴 앞에·두 손 모으기)를 더한다. 번호 19~30(1차 번호 유지).
+OH_EXTRA_POSES = {
+    "bag_hold": ("bag_hold", "holding a plain medicine paper bag with both hands at chest level",
+                 "holding medicine bag",
+                 {"r_elbow": [0.27, 0.76], "r_wrist": [0.42, 0.78], "l_elbow": [0.73, 0.76], "l_wrist": [0.58, 0.78]},
+                 {"kind": "bag", "hand": "both"}),
+    "hands_clasped": ("hands_clasped", "both hands clasped together in front of her waist, empty hands",
+                      "hands clasped",
+                      {"r_elbow": [0.27, 0.79], "r_wrist": [0.47, 0.88], "l_elbow": [0.73, 0.79], "l_wrist": [0.53, 0.88]},
+                      None),
+}
+
+
+def oh_extra(c) -> list:
+    by = {p[0]: p for p in c["poses"]}
+    E = {e[0]: e for e in EXPRESSIONS}
+    out = [(by["paper"], E["grin"], False), (by["paper"], E["neutral"], False),
+           (by["arms_down"], E["grin"], False), (by["arms_down"], E["surprised"], False),
+           (by["arms_down"], E["grin"], True), (by["arms_down"], E["surprised"], True)]
+    for name, exprs in (("bag_hold", ("smile", "neutral", "grin")),
+                        ("hands_clasped", ("smile", "neutral", "surprised"))):
+        out += [(OH_EXTRA_POSES[name], E[x], False) for x in exprs]
+    return out
 
 
 def _scale_pose(pose: dict, k: float, cx=0.5, cy=0.44) -> dict:

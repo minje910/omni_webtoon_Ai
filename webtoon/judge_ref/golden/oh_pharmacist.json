@@ -1,0 +1,191 @@
+{
+ "character": "oh_pharmacist",
+ "samples": [
+  {
+   "path": "D:\\사업아이템\\health_webtoon_app\\data\\comics\\demo-kang\\2026-10-19_v5_4.png",
+   "episode": "kang_glucose",
+   "panel": 4,
+   "mode": "gag",
+   "expression": "(gentle warm smile)1.2, calm kind eyes, relaxed eyebrows",
+   "metrics": {
+    "face_box": [
+     297.3,
+     451.8,
+     531.7,
+     686.2
+    ],
+    "face_src": "animeface",
+    "lab_mean": [
+     68.22146206707926,
+     6.470900950209727,
+     5.524475985412309
+    ],
+    "lab_std": [
+     31.346344590783563,
+     3.941037058645462,
+     3.3213499466375183
+    ],
+    "skin_rgb": [
+     242.0,
+     222.0,
+     205.0
+    ],
+    "skin_sat": 0.15289256135168364,
+    "edge_density": 0.06785769020251779,
+    "line_width": 3.0,
+    "gloss": 0.034715402800509186,
+    "face_artifact": 0.022913256955810146,
+    "asymmetry": 0.2844319805941224
+   }
+  },
+  {
+   "path": "D:\\사업아이템\\health_webtoon_app\\data\\comics\\demo-cha\\2026-10-21_v5_4.png",
+   "episode": "cha_caffeine",
+   "panel": 4,
+   "mode": "gag",
+   "expression": "(gentle warm smile)1.2, calm kind eyes, relaxed eyebrows",
+   "metrics": {
+    "face_box": [
+     297.3,
+     451.8,
+     531.7,
+     686.2
+    ],
+    "face_src": "animeface",
+    "lab_mean": [
+     68.22146206707926,
+     6.470900950209727,
+     5.524475985412309
+    ],
+    "lab_std": [
+     31.346344590783563,
+     3.941037058645462,
+     3.3213499466375183
+    ],
+    "skin_rgb": [
+     242.0,
+     222.0,
+     205.0
+    ],
+    "skin_sat": 0.15289256135168364,
+    "edge_density": 0.06785769020251779,
+    "line_width": 3.0,
+    "gloss": 0.034715402800509186,
+    "face_artifact": 0.022913256955810146,
+    "asymmetry": 0.2844319805941224
+   }
+  },
+  {
+   "path": "D:\\사업아이템\\health_webtoon_app\\data\\comics\\demo-myung\\2026-10-23_v5_4.png",
+   "episode": "myung_supplement",
+   "panel": 4,
+   "mode": "gag",
+   "expression": "(gentle warm smile)1.2, calm kind eyes, relaxed eyebrows",
+   "metrics": {
+    "face_box": [
+     297.3,
+     451.8,
+     531.7,
+     686.2
+    ],
+    "face_src": "animeface",
+    "lab_mean": [
+     68.22146206707926,
+     6.470900950209727,
+     5.524475985412309
+    ],
+    "lab_std": [
+     31.346344590783563,
+     3.941037058645462,
+     3.3213499466375183
+    ],
+    "skin_rgb": [
+     242.0,
+     222.0,
+     205.0
+    ],
+    "skin_sat": 0.15289256135168364,
+    "edge_density": 0.06785769020251779,
+    "line_width": 3.0,
+    "gloss": 0.034715402800509186,
+    "face_artifact": 0.022913256955810146,
+    "asymmetry": 0.2844319805941224
+   }
+  },
+  {
+   "path": "D:\\사업아이템\\health_webtoon_app\\data\\comics\\demo-han\\2026-10-23_v5_4.png",
+   "episode": "han_burnout",
+   "panel": 4,
+   "mode": "gag",
+   "expression": "(gentle warm smile)1.2, calm kind eyes, relaxed eyebrows",
+   "metrics": {
+    "face_box": [
+     297.3,
+     451.8,
+     531.7,
+     686.2
+    ],
+    "face_src": "animeface",
+    "lab_mean": [
+     68.22146206707926,
+     6.470900950209727,
+     5.524475985412309
+    ],
+    "lab_std": [
+     31.346344590783563,
+     3.941037058645462,
+     3.3213499466375183
+    ],
+    "skin_rgb": [
+     242.0,
+     222.0,
+     205.0
+    ],
+    "skin_sat": 0.15289256135168364,
+    "edge_density": 0.06785769020251779,
+    "line_width": 3.0,
+    "gloss": 0.034715402800509186,
+    "face_artifact": 0.022913256955810146,
+    "asymmetry": 0.2844319805941224
+   }
+  },
+  {
+   "path": "D:\\사업아이템\\health_webtoon_app\\data\\comics\\demo-malnyeon\\2026-11-12_v0_4.png",
+   "episode": "malnyeon_heat",
+   "panel": 4,
+   "mode": "gag",
+   "expression": "(gentle warm smile)1.2, calm kind eyes, relaxed eyebrows",
+   "metrics": {
+    "face_box": [
+     297.3,
+     451.8,
+     531.7,
+     686.2
+    ],
+    "face_src": "animeface",
+    "lab_mean": [
+     68.22146206707926,
+     6.470900950209727,
+     5.524475985412309
+    ],
+    "lab_std": [
+     31.346344590783563,
+     3.941037058645462,
+     3.3213499466375183
+    ],
+    "skin_rgb": [
+     242.0,
+     222.0,
+     205.0
+    ],
+    "skin_sat": 0.15289256135168364,
+    "edge_density": 0.06785769020251779,
+    "line_width": 3.0,
+    "gloss": 0.034715402800509186,
+    "face_artifact": 0.022913256955810146,
+    "asymmetry": 0.2844319805941224
+   }
+  }
+ ],
+ "built": "2026-12-06 21:14:16"
+}

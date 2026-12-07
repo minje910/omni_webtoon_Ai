@@ -1,0 +1,117 @@
+{
+ "character": "han_caregiver",
+ "samples": [
+  {
+   "path": "D:\\사업아이템\\health_webtoon_app\\data\\comics\\demo-han\\2026-10-23_v3_1.png",
+   "episode": "han_burnout",
+   "panel": 1,
+   "mode": "gag",
+   "expression": "proud satisfied smile, (eyes open)1.3, visible pupils, looking at viewer, eyebrows raised, mouth open smile",
+   "metrics": {
+    "face_box": [
+     310.1,
+     449.4,
+     510.9,
+     650.2
+    ],
+    "face_src": "animeface",
+    "lab_mean": [
+     65.00587768973939,
+     7.742395170796505,
+     7.346762577747945
+    ],
+    "lab_std": [
+     32.89947338650344,
+     5.168977087154248,
+     2.764587336435852
+    ],
+    "skin_rgb": [
+     240.0,
+     228.0,
+     214.0
+    ],
+    "skin_sat": 0.10833333288194445,
+    "edge_density": 0.11493926920057432,
+    "line_width": 4.0,
+    "gloss": 0.008069107200316825,
+    "face_artifact": 0.030816068909185416,
+    "asymmetry": 0.23112957584625887
+   }
+  },
+  {
+   "path": "D:\\사업아이템\\health_webtoon_app\\data\\comics\\demo-han\\2026-10-23_v1_2.png",
+   "episode": "han_burnout",
+   "panel": 2,
+   "mode": "gag",
+   "expression": "cheerful determined smile, bright eyes, eyebrows raised, mouth open",
+   "metrics": {
+    "face_box": [
+     311.9,
+     451.6,
+     510.1,
+     649.8
+    ],
+    "face_src": "animeface",
+    "lab_mean": [
+     65.52700807830495,
+     6.558112408381274,
+     7.0336643953114635
+    ],
+    "lab_std": [
+     33.03168207878015,
+     4.7947477665822325,
+     3.145037522908307
+    ],
+    "skin_rgb": [
+     243.0,
+     231.0,
+     218.0
+    ],
+    "skin_sat": 0.1028806580128368,
+    "edge_density": 0.10106864255496051,
+    "line_width": 3.0,
+    "gloss": 0.015457606366697275,
+    "face_artifact": 0.027089072543617997,
+    "asymmetry": 0.22174661449111832
+   }
+  },
+  {
+   "path": "D:\\사업아이템\\health_webtoon_app\\data\\comics\\demo-han\\2026-10-23_v1_3.png",
+   "episode": "han_burnout",
+   "panel": 3,
+   "mode": "fact",
+   "expression": "exhausted tired face, sad droopy eyebrows, glistening eyes, lips pressed, no smile",
+   "metrics": {
+    "face_box": [
+     316.2,
+     377.0,
+     515.8,
+     608.0
+    ],
+    "face_src": "layout",
+    "lab_mean": [
+     62.636601270780346,
+     1.6058891192540865,
+     2.787856011628409
+    ],
+    "lab_std": [
+     28.932838882169307,
+     1.1783358785792133,
+     0.9092886563160086
+    ],
+    "skin_rgb": [
+     216.0,
+     211.0,
+     207.0
+    ],
+    "skin_sat": 0.041666666473765435,
+    "edge_density": 0.08959352555428333,
+    "line_width": 3.0,
+    "gloss": 0.0,
+    "face_artifact": 0.008809523809523809,
+    "asymmetry": 0.16648943977591035
+   }
+  }
+ ],
+ "built": "2026-12-06 21:14:16"
+}

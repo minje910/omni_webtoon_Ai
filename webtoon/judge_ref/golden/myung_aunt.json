@@ -1,0 +1,117 @@
+{
+ "character": "myung_aunt",
+ "samples": [
+  {
+   "path": "D:\\사업아이템\\health_webtoon_app\\data\\comics\\demo-myung\\2026-10-23_v2_1.png",
+   "episode": "myung_supplement",
+   "panel": 1,
+   "mode": "gag",
+   "expression": "confident proud smile, smiling eyes, eyebrows raised, mouth open smile",
+   "metrics": {
+    "face_box": [
+     317.8,
+     429.6,
+     536.2,
+     648.0
+    ],
+    "face_src": "animeface",
+    "lab_mean": [
+     65.7118782524115,
+     9.968946315484715,
+     9.79017578781645
+    ],
+    "lab_std": [
+     27.134172275690208,
+     8.933921025026624,
+     9.65667868891105
+    ],
+    "skin_rgb": [
+     147.0,
+     106.0,
+     90.0
+    ],
+    "skin_sat": 0.38775509940302655,
+    "edge_density": 0.08131381411679245,
+    "line_width": 2.0,
+    "gloss": 0.01188872990489016,
+    "face_artifact": 0.0362974497096204,
+    "asymmetry": 0.14375841391181501
+   }
+  },
+  {
+   "path": "D:\\사업아이템\\health_webtoon_app\\data\\comics\\demo-myung\\2026-10-23_v3_2.png",
+   "episode": "myung_supplement",
+   "panel": 2,
+   "mode": "gag",
+   "expression": "excited happy face, bright smile, mouth open, eyebrows raised",
+   "metrics": {
+    "face_box": [
+     333.3,
+     416.8,
+     525.7,
+     609.2
+    ],
+    "face_src": "animeface",
+    "lab_mean": [
+     66.91575370332332,
+     10.799555699435063,
+     8.856000327165226
+    ],
+    "lab_std": [
+     28.60950631386905,
+     8.82043623622366,
+     8.255918790689956
+    ],
+    "skin_rgb": [
+     228.0,
+     154.0,
+     127.0
+    ],
+    "skin_sat": 0.44298245419744536,
+    "edge_density": 0.09345212014994402,
+    "line_width": 2.0,
+    "gloss": 0.018944300518134716,
+    "face_artifact": 0.06425410189982729,
+    "asymmetry": 0.1479404503250953
+   }
+  },
+  {
+   "path": "D:\\사업아이템\\health_webtoon_app\\data\\comics\\demo-myung\\2026-10-23_v2_3.png",
+   "episode": "myung_supplement",
+   "panel": 3,
+   "mode": "fact",
+   "expression": "worried face, troubled eyebrows, slightly open mouth, no smile, uneasy",
+   "metrics": {
+    "face_box": [
+     336.3,
+     437.4,
+     538.7,
+     639.8
+    ],
+    "face_src": "animeface",
+    "lab_mean": [
+     58.94479670155588,
+     5.4947834724321405,
+     2.35177442361532
+    ],
+    "lab_std": [
+     25.77337073583305,
+     6.830524085745248,
+     1.7781350089514523
+    ],
+    "skin_rgb": [
+     222.0,
+     217.0,
+     213.0
+    ],
+    "skin_sat": 0.040540540357925495,
+    "edge_density": 0.08916063438517581,
+    "line_width": 2.0,
+    "gloss": 0.0,
+    "face_artifact": 0.11495061758353757,
+    "asymmetry": 0.20955503881306703
+   }
+  }
+ ],
+ "built": "2026-12-06 21:14:16"
+}

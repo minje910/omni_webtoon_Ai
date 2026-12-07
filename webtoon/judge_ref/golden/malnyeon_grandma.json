@@ -1,0 +1,117 @@
+{
+ "character": "malnyeon_grandma",
+ "samples": [
+  {
+   "path": "D:\\사업아이템\\health_webtoon_app\\data\\comics\\demo-malnyeon\\2026-11-12_v3_1.png",
+   "episode": "malnyeon_heat",
+   "panel": 1,
+   "mode": "gag",
+   "expression": "happy proud smile, (eyes open)1.3, visible pupils, looking at viewer, eyebrows raised, mouth open smile, (crow's feet wrinkles)1.2, (smile lines)1.2",
+   "metrics": {
+    "face_box": [
+     286.8,
+     434.1,
+     537.2,
+     684.4
+    ],
+    "face_src": "animeface",
+    "lab_mean": [
+     82.76164229510373,
+     1.9752502816370923,
+     3.4616403812043552
+    ],
+    "lab_std": [
+     21.085086264001177,
+     4.100925994573771,
+     3.5185121503185015
+    ],
+    "skin_rgb": [
+     239.0,
+     230.0,
+     217.0
+    ],
+    "skin_sat": 0.09205020881987361,
+    "edge_density": 0.2835864646862089,
+    "line_width": 3.0,
+    "gloss": 0.010224,
+    "face_artifact": 0.027552,
+    "asymmetry": 0.11876541703529413
+   }
+  },
+  {
+   "path": "D:\\사업아이템\\health_webtoon_app\\data\\comics\\demo-malnyeon\\2026-11-12_v0_2.png",
+   "episode": "malnyeon_heat",
+   "panel": 2,
+   "mode": "gag",
+   "expression": "confident cheeky grin, (eyes open)1.3, visible pupils, looking at viewer, eyebrows raised, mouth open smile",
+   "metrics": {
+    "face_box": [
+     289.8,
+     432.6,
+     529.2,
+     672.0
+    ],
+    "face_src": "animeface",
+    "lab_mean": [
+     84.45271981934646,
+     2.2388567353516358,
+     3.187970648136428
+    ],
+    "lab_std": [
+     19.966237566585487,
+     2.144175904610935,
+     3.1735485627753968
+    ],
+    "skin_rgb": [
+     244.0,
+     230.0,
+     223.0
+    ],
+    "skin_sat": 0.08606557341776404,
+    "edge_density": 0.04019127526623053,
+    "line_width": 4.0,
+    "gloss": 0.01439050436792073,
+    "face_artifact": 0.01727910925929168,
+    "asymmetry": 0.10567637400025232
+   }
+  },
+  {
+   "path": "D:\\사업아이템\\health_webtoon_app\\data\\comics\\demo-malnyeon\\2026-11-12_v2_3.png",
+   "episode": "malnyeon_heat",
+   "panel": 3,
+   "mode": "fact",
+   "expression": "worried face, (inner eyebrows raised)1.2, slightly tense eyelids, (lips slightly pressed)1.2, (mouth closed)1.2, (eyes open)1.3, visible pupils, looking at viewer, (no smile)1.3",
+   "metrics": {
+    "face_box": [
+     281.1,
+     423.4,
+     523.9,
+     666.2
+    ],
+    "face_src": "animeface",
+    "lab_mean": [
+     75.9298118265216,
+     0.7423112587378432,
+     0.9641800344040345
+    ],
+    "lab_std": [
+     17.687621495267873,
+     0.634600814929625,
+     1.0982831658179955
+    ],
+    "skin_rgb": [
+     216.0,
+     212.0,
+     208.0
+    ],
+    "skin_sat": 0.03703703686556927,
+    "edge_density": 0.3991947573564055,
+    "line_width": 3.0,
+    "gloss": 0.0,
+    "face_artifact": 0.00823045267489712,
+    "asymmetry": 0.09970280343542375
+   }
+  }
+ ],
+ "built": "2026-12-06 21:14:16"
+}

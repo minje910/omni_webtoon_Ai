@@ -204,7 +204,29 @@ def build_cache(ep: dict, image_paths: list) -> dict:
                                     "quality": "standard"}),
         "source": "local",
         "note": None,
+        "episode_id": ep.get("id"),
+        # 스토리 AI 가 쓴 대본이면 그 기록(모델·사실·초안·점수) — 만족도와 이어 학습 데이터로 쓴다
+        **({"story_meta": {**ep["story_meta"], "episode_id": ep.get("id")}} if ep.get("story_meta") else {}),
     }
+
+
+def _skin_warm(path: Path, entry: dict) -> None:
+    """팩트 컷 피부 '혈색 약' 자동 보정(11-23 확정 레시피, gen/skin_warm.py). 실패해도 확정은 계속."""
+    try:
+        import skin_warm
+        from judge import metrics as JM
+        from PIL import Image
+        chars = entry.get("characters") or [{}]
+        pose = chars[0].get("pose") or {"nose": [0.5, 0.44]}
+        face, _ = JM.face_box(path, pose)
+        wrists = [pose[k] for k in ("r_wrist", "l_wrist") if pose.get(k) and pose[k][1] < 0.95]
+        img = Image.open(path)
+        before = skin_warm.face_saturation(img, face)
+        out, _ = skin_warm.warm(img, face, wrists)
+        out.save(path)
+        print(f"SKIN_WARM: {path.name} 얼굴 채도 {before:.3f} → {skin_warm.face_saturation(out, face):.3f}")
+    except Exception as e:  # noqa: BLE001
+        print(f"SKIN_WARM_SKIP {path.name}: {type(e).__name__}: {e}")
 
 
 def finalize(ep: dict, storage, out_dir: Path, day: str, variant,
@@ -233,6 +255,8 @@ def finalize(ep: dict, storage, out_dir: Path, day: str, variant,
             print(f"BACKGROUND: {i}컷 <- {bg.name}")
         else:
             shutil.copyfile(src, dst)
+        if ep["panels"][i - 1].get("mode") == "fact" and not ep.get("no_skin_warm"):
+            _skin_warm(dst, entry)
         finals.append(str(dst))
 
     cache = build_cache(ep, finals)
@@ -280,6 +304,9 @@ def main() -> None:
                     help="컷별 레이아웃 id/경로 → 덩어리 밑그림 img2img 로 구도 고정")
     ap.add_argument("--strength", type=float, default=None,
                     help="밑그림 img2img strength(기본=레이아웃 값, 없으면 0.85)")
+    ap.add_argument("--auto-pick", action="store_true",
+                    help="그림 판독 AI 로 컷마다 세트를 골라 자동 확정(--variants 2 이상 권장)")
+    ap.add_argument("--no-vlm", action="store_true", help="--auto-pick 에서 2심(로컬 VLM) 생략")
     ap.add_argument("--dry-run", action="store_true", help="프롬프트만 출력하고 종료")
     ap.add_argument("--no-compose", action="store_true", help="완성본 조판 생략")
     ap.add_argument("--no-user-update", action="store_true",
@@ -349,8 +376,57 @@ def main() -> None:
         print("PARTIAL_DONE: --finalize 로 컷별 세트를 골라 확정하세요 (예: --finalize 4,4,5,4)")
         return
 
-    finalize(ep, storage, out_dir, day, parse_variant(args.pick), args.user,
+    pick = parse_variant(args.pick)
+    if args.auto_pick:
+        pick = auto_pick(ep, layout, out_dir, day, range(s0, s0 + args.variants),
+                         use_vlm=not args.no_vlm)
+    finalize(ep, storage, out_dir, day, pick, args.user,
              not args.no_user_update, not args.no_compose, layout)
+
+
+def auto_pick(ep: dict, layout: dict, out_dir: Path, day: str, variants, use_vlm=True) -> list:
+    """그림 판독 AI(gen/judge)로 컷마다 세트를 고른다 → finalize 에 넘길 컷별 세트 번호 리스트.
+
+    1심(확정본 대비 수치) → 2심(로컬 VLM 체크리스트). 둘 다 통과한 후보가 없는 컷은
+    가장 나은 후보를 쓰되 '사람 확인 필요'로 기록한다(파이프라인은 멈추지 않는다).
+    결과: out/episodes/<id>/judge_sheet.png, judge.json
+    """
+    import gc
+
+    import torch
+
+    from judge import core as J
+    from judge import vlm as JV
+    gc.collect()
+    torch.cuda.empty_cache()    # SDXL 이 쓰던 VRAM 을 VLM 에 넘긴다
+    chosen, sheet_rows, report = [], [], []
+    for i, panel in enumerate(ep["panels"], start=1):
+        paths = [out_dir / f"{day}_v{v}_{i}.png" for v in variants]
+        paths = [p for p in paths if p.exists()]
+        pose = None
+        if layout is not None:
+            entry = next((x for x in layout["panels"] if x["panel"] == i), None)
+            if entry and entry.get("characters"):
+                pose = entry["characters"][0].get("pose")
+        rows = J.judge_panel(paths, panel["character"], panel.get("mode"),
+                             panel.get("expression", ""), pose=pose, use_vlm=use_vlm)
+        best, human = J.pick(rows)
+        v = int(Path(best["path"]).stem.split("_v")[1].split("_")[0])
+        chosen.append(v)
+        sheet_rows.append((i, rows, best, human))
+        report.append({"panel": i, "chosen_variant": v, "needs_human": human,
+                       "candidates": [{"path": r["path"], "gate_pass": r["gate_pass"],
+                                       "gate_reasons": r["gate_reasons"], "score": round(r["score"], 3),
+                                       "vlm": {k: r["vlm"].get(k) for k in ("verdict", "failed", "worst")}
+                                       if r["vlm"] else None} for r in rows]})
+        print(f"AUTO_PICK: {i}컷 → v{v}{'  (사람 확인 필요)' if human else ''}", flush=True)
+    JV.unload()
+    rdir = REVIEW_DIR / ep.get("id", "episode")
+    rdir.mkdir(parents=True, exist_ok=True)
+    J.sheet(sheet_rows, rdir / "judge_sheet.png")
+    (rdir / "judge.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"JUDGE_SHEET: {rdir / 'judge_sheet.png'}")
+    return chosen
 
 
 if __name__ == "__main__":

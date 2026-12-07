@@ -1,0 +1,117 @@
+{
+ "character": "cha_youth",
+ "samples": [
+  {
+   "path": "D:\\사업아이템\\health_webtoon_app\\data\\comics\\demo-cha\\2026-10-21_v1_1.png",
+   "episode": "cha_caffeine",
+   "panel": 1,
+   "mode": "gag",
+   "expression": "confident cocky grin, eyebrows raised, mouth open smile",
+   "metrics": {
+    "face_box": [
+     330.5,
+     459.2,
+     514.5,
+     643.2
+    ],
+    "face_src": "animeface",
+    "lab_mean": [
+     67.26879744868177,
+     2.9042452187763175,
+     3.2285683744483173
+    ],
+    "lab_std": [
+     39.61496666586957,
+     2.0887427898506234,
+     3.944503837406006
+    ],
+    "skin_rgb": [
+     244.0,
+     223.0,
+     206.0
+    ],
+    "skin_sat": 0.15573770427976352,
+    "edge_density": 0.06868086101846306,
+    "line_width": 3.0,
+    "gloss": 0.02512473271560941,
+    "face_artifact": 0.16158826324542647,
+    "asymmetry": 0.1704802509298034
+   }
+  },
+  {
+   "path": "D:\\사업아이템\\health_webtoon_app\\data\\comics\\demo-cha\\2026-10-21_v1_2.png",
+   "episode": "cha_caffeine",
+   "panel": 2,
+   "mode": "gag",
+   "expression": "relaxed lazy smile, happy eyes, mouth visible",
+   "metrics": {
+    "face_box": [
+     305.4,
+     455.4,
+     536.1,
+     635.4
+    ],
+    "face_src": "openpose",
+    "lab_mean": [
+     68.93200208931934,
+     2.967851298519755,
+     5.473138554562737
+    ],
+    "lab_std": [
+     38.164746262283614,
+     2.073396156054644,
+     5.307864674971126
+    ],
+    "skin_rgb": [
+     240.0,
+     221.0,
+     200.0
+    ],
+    "skin_sat": 0.16666666597222224,
+    "edge_density": 0.07825823223570191,
+    "line_width": 2.0,
+    "gloss": 0.015127465127465127,
+    "face_artifact": 0.1690957190957191,
+    "asymmetry": 0.12576562299895802
+   }
+  },
+  {
+   "path": "D:\\사업아이템\\health_webtoon_app\\data\\comics\\demo-cha\\2026-10-21_v1_3.png",
+   "episode": "cha_caffeine",
+   "panel": 3,
+   "mode": "fact",
+   "expression": "worried face, lowered eyebrows, slightly open mouth, no smile, tired young man, (adult face)1.3",
+   "metrics": {
+    "face_box": [
+     322.0,
+     449.5,
+     521.0,
+     648.6
+    ],
+    "face_src": "animeface",
+    "lab_mean": [
+     60.7949747866196,
+     0.7708743495130571,
+     1.3455020387022896
+    ],
+    "lab_std": [
+     37.68722958908934,
+     0.5151559152933114,
+     1.762761802544335
+    ],
+    "skin_rgb": [
+     227.0,
+     223.0,
+     222.0
+    ],
+    "skin_sat": 0.022026431621028936,
+    "edge_density": 0.0769989888530922,
+    "line_width": 3.0,
+    "gloss": 0.0,
+    "face_artifact": 0.21234312264841798,
+    "asymmetry": 0.11772453035627732
+   }
+  }
+ ],
+ "built": "2026-12-06 21:14:16"
+}
